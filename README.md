@@ -8,7 +8,7 @@ files; this README explains what each file does and how to run it.
 
 | File or folder | Purpose |
 | --- | --- |
-| `.gitignore` | Keeps generated Python bytecode caches out of Git. |
+| `.gitignore` | Keeps generated Python bytecode caches and TVmaze report files out of Git. |
 | `hello.py` | Asks for your name and prints a greeting. |
 | `messy_sales.csv` | Input sales data for the analysis. |
 | `analyze_sales.py` | Cleans and summarizes sales data, then creates the outputs below with reusable helpers. |
@@ -20,6 +20,8 @@ files; this README explains what each file does and how to run it.
 | `weather/index.html` | Browser weather app with UK town presets, place search, postcode lookup, and a remembered last location. |
 | `tvmaze/` | Minimal-color browser app for TVmaze show ratings, details, and episode schedules. |
 | `tvmaze_python/app.py` | Standard-library Python server and API proxy for the shared TVmaze browser app. |
+| `tvmaze_python/tvmaze_common.py` | Shared TVmaze request and show-matching helpers. |
+| `tvmaze_python/export_search.py` | Creates matched TVmaze CSV/TXT files, a summary, or an API error report for local OneDrive upload. |
 | `power_platform/` | Manual Power Automate guide and TVmaze search-response schema for matched CSV/TXT exports, summary reports, and error handling in OneDrive. |
 
 ## Code organization
@@ -191,6 +193,19 @@ report if a run fails, follow the
 the flow in your Microsoft account, find its files in **OneDrive > My files >
 TVmaze**. The flow is documented here but is not automatically created in your
 Power Automate account.
+
+For a simpler export without Power Automate, run this from the project folder:
+
+```powershell
+python .\tvmaze_python\export_search.py
+```
+
+Enter a show name when prompted. The script saves matching CSV/TXT files and a
+separate summary in `tvmaze_reports`; on an API failure, it saves an error TXT
+there instead. To put the reports in OneDrive, open OneDrive in your browser,
+go to **My files**, and upload the files from `tvmaze_reports` (create a
+`TVmaze` folder there first if you want to keep them together). This local
+method does not require Power Automate or its HTTP connector.
 
 ## Source and generated files
 

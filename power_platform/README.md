@@ -10,6 +10,8 @@ Each successful run creates a matched-records CSV, a matched-records TXT, and a 
 
 The flow must be created in your Microsoft account; this repository does not have access to your Power Automate tenant or OneDrive.
 
+If you prefer not to configure a flow, use the simpler local Python exporter described in the [project README](../README.md). It creates the same report files for you to upload to OneDrive manually.
+
 ## Requirements
 
 - A Power Automate account and a connected OneDrive for Business account.

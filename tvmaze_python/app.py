@@ -7,27 +7,29 @@ import webbrowser
 from datetime import date
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.error import HTTPError, URLError
 from urllib.parse import parse_qs, urlencode, urlsplit
-from urllib.request import Request, urlopen
+
+if __package__:
+    from .tvmaze_common import (
+        API_BASE,
+        TVMazeServiceError,
+        get_search_highlights,
+        request_tvmaze_json,
+    )
+else:
+    from tvmaze_common import (
+        API_BASE,
+        TVMazeServiceError,
+        get_search_highlights,
+        request_tvmaze_json,
+    )
 
 
-API_BASE = "https://api.tvmaze.com"
 ASSET_DIRECTORY = Path(__file__).resolve().parent.parent / "tvmaze"
 ALLOWED_COUNTRIES = {"GB", "US", "CA", "AU"}
-HIGH_RATING_THRESHOLD = 7
-SEARCH_HIGHLIGHT_MESSAGES = (
-    "Drama match found",
-    "High rated show found",
-    "English show found",
-)
 DATE_PATTERN = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}")
 PAGE_PATTERN = re.compile(r"[0-9]{1,6}")
 SHOW_ID_PATTERN = re.compile(r"/api/shows/([1-9][0-9]{0,9})")
-
-
-class TVMazeServiceError(Exception):
-    """Represent a connection or response error from TVmaze."""
 
 
 def get_query_value(query, name):
@@ -75,70 +77,6 @@ def build_tvmaze_url(path, query):
         return f"{endpoint}?embed=nextepisode" if embedded else endpoint
 
     return None
-
-
-def request_tvmaze_json(url):
-    """Fetch one TVmaze response and return its status and decoded JSON."""
-    request = Request(
-        url,
-        headers={
-            "Accept": "application/json",
-            "User-Agent": "ThursdayMorning-TVmaze/1.0",
-        },
-    )
-    try:
-        with urlopen(request, timeout=20) as response:
-            return response.status, json.load(response)
-    except HTTPError as error:
-        return error.code, {"error": f"TVmaze returned HTTP {error.code}."}
-    except URLError as error:
-        raise TVMazeServiceError(
-            f"Could not reach TVmaze: {error.reason}"
-        ) from error
-    except TimeoutError as error:
-        raise TVMazeServiceError("The TVmaze request timed out.") from error
-    except (UnicodeDecodeError, json.JSONDecodeError) as error:
-        raise TVMazeServiceError("TVmaze returned invalid JSON.") from error
-
-
-def get_search_highlights(results):
-    """Return one message for each category matched by the search results."""
-    shows = [
-        result["show"]
-        for result in results
-        if isinstance(result, dict) and isinstance(result.get("show"), dict)
-    ] if isinstance(results, list) else []
-    matched_messages = set()
-
-    for show in shows:
-        genres = show.get("genres")
-        if isinstance(genres, list) and any(
-            isinstance(genre, str) and genre.casefold() == "drama"
-            for genre in genres
-        ):
-            matched_messages.add(SEARCH_HIGHLIGHT_MESSAGES[0])
-
-        rating = show.get("rating")
-        average = rating.get("average") if isinstance(rating, dict) else None
-        if (
-            isinstance(average, (int, float))
-            and not isinstance(average, bool)
-            and average >= HIGH_RATING_THRESHOLD
-        ):
-            matched_messages.add(SEARCH_HIGHLIGHT_MESSAGES[1])
-
-        language = show.get("language")
-        if isinstance(language, str) and language.casefold() == "english":
-            matched_messages.add(SEARCH_HIGHLIGHT_MESSAGES[2])
-
-        if len(matched_messages) == len(SEARCH_HIGHLIGHT_MESSAGES):
-            break
-
-    return [
-        message
-        for message in SEARCH_HIGHLIGHT_MESSAGES
-        if message in matched_messages
-    ]
 
 
 class TVMazeRequestHandler(SimpleHTTPRequestHandler):
