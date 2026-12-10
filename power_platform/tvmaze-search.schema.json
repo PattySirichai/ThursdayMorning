@@ -1,0 +1,51 @@
+{
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "score": {
+        "type": "number"
+      },
+      "show": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "genres": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "string"
+            }
+          },
+          "rating": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "average": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            }
+          },
+          "language": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "url": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

@@ -6,6 +6,7 @@ const API_ROOT =
 const TOP_LIMIT = 100;
 const CATALOG_DELAY_MS = 550;
 const CACHE_KEY = "tvmaze-screen-guide-top100-v1";
+const HIGH_RATING_THRESHOLD = 7;
 
 const state = {
   rankedShows: [],
@@ -28,6 +29,7 @@ const searchForm = document.getElementById("search-form");
 const searchQuery = document.getElementById("search-query");
 const searchGenre = document.getElementById("search-genre");
 const searchStatus = document.getElementById("search-status");
+const searchHighlights = document.getElementById("search-highlights");
 const searchResults = document.getElementById("search-results");
 const scheduleForm = document.getElementById("schedule-form");
 const scheduleDate = document.getElementById("schedule-date");
@@ -478,17 +480,58 @@ function handleTabClick(event) {
 // Rebuild the search results using the selected genre filter.
 function renderSearchResults() {
   const entries = [];
+  const matchingShows = [];
   for (const show of state.searchShows) {
     if (!searchGenre.value || getGenres(show).includes(searchGenre.value)) {
       entries.push({ show, rank: null, extra: "" });
+      matchingShows.push(show);
     }
   }
   renderShowCards(searchResults, entries, "No shows match this search and genre.");
+  searchHighlights.replaceChildren();
+  for (const message of getSearchHighlights(matchingShows)) {
+    searchHighlights.append(createElement("li", "", message));
+  }
+  searchHighlights.hidden = !searchHighlights.childElementCount;
+}
+
+// Return one message for each category represented in the visible results.
+function getSearchHighlights(shows) {
+  const highlights = [];
+  if (
+    shows.some((show) =>
+      getGenres(show).some(
+        (genre) => typeof genre === "string" && genre.toLowerCase() === "drama"
+      )
+    )
+  ) {
+    highlights.push("Drama match found");
+  }
+  if (
+    shows.some((show) => {
+      const rating = getRating(show);
+      return rating !== null && rating >= HIGH_RATING_THRESHOLD;
+    })
+  ) {
+    highlights.push("High rated show found");
+  }
+  if (
+    shows.some(
+      (show) =>
+        typeof show.language === "string" &&
+        show.language.toLowerCase() === "english"
+    )
+  ) {
+    highlights.push("English show found");
+  }
+  return highlights;
 }
 
 // Search TVmaze by show name and display the returned matches.
 async function handleSearchSubmit(event) {
   event.preventDefault();
+  searchHighlights.replaceChildren();
+  searchHighlights.hidden = true;
   const query = searchQuery.value.trim();
   if (!query) {
     setStatus(searchStatus, "Enter a show name to search.", "warning");

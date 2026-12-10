@@ -20,6 +20,7 @@ files; this README explains what each file does and how to run it.
 | `weather/index.html` | Browser weather app with UK town presets, place search, postcode lookup, and a remembered last location. |
 | `tvmaze/` | Minimal-color browser app for TVmaze show ratings, details, and episode schedules. |
 | `tvmaze_python/app.py` | Standard-library Python server and API proxy for the shared TVmaze browser app. |
+| `power_platform/` | Manual Power Automate guide and TVmaze search-response schema for matched CSV/TXT exports, summary reports, and error handling in OneDrive. |
 
 ## Code organization
 
@@ -175,11 +176,21 @@ current average ratings; it is not an editorial list or a rating limited to a
 particular year. The first full-catalog scan may take several minutes. You can
 pause and resume it, and the completed list is cached in that browser.
 
-The **Search shows** tab finds titles and filters matches by genre. The
+The **Search shows** tab finds titles, filters matches by genre, and reports
+whether any visible result is a drama, is rated 7.0 or higher, or is in
+English. The Python version prints the same messages in its terminal. The
 **TV schedule** tab lists episodes by date and country. The app needs internet
 access but no account or API key. TVmaze focuses on television shows rather
 than providing a complete movie catalog. Its data is provided under the
 [TVmaze API license](https://www.tvmaze.com/api).
+
+For a manual Power Automate flow that exports only matching TVmaze search
+results as CSV and TXT, creates a separate summary report, and writes an error
+report if a run fails, follow the
+[Power Platform guide](./power_platform/README.md). After you create and run
+the flow in your Microsoft account, find its files in **OneDrive > My files >
+TVmaze**. The flow is documented here but is not automatically created in your
+Power Automate account.
 
 ## Source and generated files
 
