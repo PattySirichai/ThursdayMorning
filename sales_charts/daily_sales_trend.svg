@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="480" viewBox="0 0 960 480">
+<style>text{font-family:Arial,sans-serif;fill:#263238}.title{font-size:24px;font-weight:bold}.axis{font-size:12px}</style>
+<text class="title" x="80" y="38">Daily sales revenue</text>
+<line x1="80" y1="390.00" x2="930" y2="390.00" stroke="#dce3e8"/>
+<text class="axis" x="70" y="394.00" text-anchor="end">GBP 0</text>
+<line x1="80" y1="310.00" x2="930" y2="310.00" stroke="#dce3e8"/>
+<text class="axis" x="70" y="314.00" text-anchor="end">GBP 99</text>
+<line x1="80" y1="230.00" x2="930" y2="230.00" stroke="#dce3e8"/>
+<text class="axis" x="70" y="234.00" text-anchor="end">GBP 198</text>
+<line x1="80" y1="150.00" x2="930" y2="150.00" stroke="#dce3e8"/>
+<text class="axis" x="70" y="154.00" text-anchor="end">GBP 297</text>
+<line x1="80" y1="70.00" x2="930" y2="70.00" stroke="#dce3e8"/>
+<text class="axis" x="70" y="74.00" text-anchor="end">GBP 396</text>
+<polyline points="80.00,210.24 165.00,70.00 250.00,196.30 335.00,96.33 420.00,123.54 505.00,104.80 590.00,170.61 675.00,149.31 760.00,208.25 845.00,103.29 930.00,318.08" fill="none" stroke="#00897b" stroke-width="3"/>
+<circle cx="80.00" cy="210.24" r="5" fill="#00897b"/>
+<text class="axis" x="80.00" y="412" text-anchor="middle">09-01</text>
+<circle cx="165.00" cy="70.00" r="5" fill="#00897b"/>
+<text class="axis" x="165.00" y="412" text-anchor="middle">09-02</text>
+<circle cx="250.00" cy="196.30" r="5" fill="#00897b"/>
+<text class="axis" x="250.00" y="412" text-anchor="middle">09-03</text>
+<circle cx="335.00" cy="96.33" r="5" fill="#00897b"/>
+<text class="axis" x="335.00" y="412" text-anchor="middle">09-04</text>
+<circle cx="420.00" cy="123.54" r="5" fill="#00897b"/>
+<text class="axis" x="420.00" y="412" text-anchor="middle">09-05</text>
+<circle cx="505.00" cy="104.80" r="5" fill="#00897b"/>
+<text class="axis" x="505.00" y="412" text-anchor="middle">09-06</text>
+<circle cx="590.00" cy="170.61" r="5" fill="#00897b"/>
+<text class="axis" x="590.00" y="412" text-anchor="middle">09-07</text>
+<circle cx="675.00" cy="149.31" r="5" fill="#00897b"/>
+<text class="axis" x="675.00" y="412" text-anchor="middle">09-08</text>
+<circle cx="760.00" cy="208.25" r="5" fill="#00897b"/>
+<text class="axis" x="760.00" y="412" text-anchor="middle">09-09</text>
+<circle cx="845.00" cy="103.29" r="5" fill="#00897b"/>
+<text class="axis" x="845.00" y="412" text-anchor="middle">09-10</text>
+<circle cx="930.00" cy="318.08" r="5" fill="#00897b"/>
+<text class="axis" x="930.00" y="412" text-anchor="middle">09-11</text>
+</svg>

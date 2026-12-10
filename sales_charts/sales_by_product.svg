@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="340" viewBox="0 0 900 340">
+<style>text{font-family:Arial,sans-serif;fill:#263238}.title{font-size:24px;font-weight:bold}.label{font-size:15px}.value{font-size:14px}</style>
+<text class="title" x="220" y="38">Sales revenue by product</text>
+<text class="label" x="208" y="92" text-anchor="end">Wireless Mouse</text>
+<rect x="220" y="70" width="570.00" height="28" rx="4" fill="#7e57c2"/>
+<text class="value" x="798.00" y="90">GBP 724.71</text>
+<text class="label" x="208" y="140" text-anchor="end">Headset</text>
+<rect x="220" y="118" width="565.59" height="28" rx="4" fill="#7e57c2"/>
+<text class="value" x="793.59" y="138">GBP 719.10</text>
+<text class="label" x="208" y="188" text-anchor="end">USB-C Dock</text>
+<rect x="220" y="166" width="490.00" height="28" rx="4" fill="#7e57c2"/>
+<text class="value" x="718.00" y="186">GBP 623.00</text>
+<text class="label" x="208" y="236" text-anchor="end">Webcam</text>
+<rect x="220" y="214" width="471.52" height="28" rx="4" fill="#7e57c2"/>
+<text class="value" x="699.52" y="234">GBP 599.50</text>
+<text class="label" x="208" y="284" text-anchor="end">Laptop Stand</text>
+<rect x="220" y="262" width="460.12" height="28" rx="4" fill="#7e57c2"/>
+<text class="value" x="688.12" y="282">GBP 585.00</text>
+</svg>

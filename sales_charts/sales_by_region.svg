@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="292" viewBox="0 0 900 292">
+<style>text{font-family:Arial,sans-serif;fill:#263238}.title{font-size:24px;font-weight:bold}.label{font-size:15px}.value{font-size:14px}</style>
+<text class="title" x="220" y="38">Sales revenue by region</text>
+<text class="label" x="208" y="92" text-anchor="end">Glasgow</text>
+<rect x="220" y="70" width="570.00" height="28" rx="4" fill="#1976d2"/>
+<text class="value" x="798.00" y="90">GBP 1097.27</text>
+<text class="label" x="208" y="140" text-anchor="end">Aberdeen</text>
+<rect x="220" y="118" width="443.75" height="28" rx="4" fill="#1976d2"/>
+<text class="value" x="671.75" y="138">GBP 854.23</text>
+<text class="label" x="208" y="188" text-anchor="end">Dundee</text>
+<rect x="220" y="166" width="365.51" height="28" rx="4" fill="#1976d2"/>
+<text class="value" x="593.51" y="186">GBP 703.61</text>
+<text class="label" x="208" y="236" text-anchor="end">Edinburgh</text>
+<rect x="220" y="214" width="309.71" height="28" rx="4" fill="#1976d2"/>
+<text class="value" x="537.71" y="234">GBP 596.20</text>
+</svg>
