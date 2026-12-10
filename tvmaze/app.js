@@ -1,4 +1,8 @@
 const API_BASE = "https://api.tvmaze.com";
+const API_ROOT =
+  new URLSearchParams(window.location.search).get("backend") === "python"
+    ? "/api"
+    : API_BASE;
 const TOP_LIMIT = 100;
 const CATALOG_DELAY_MS = 550;
 const CACHE_KEY = "tvmaze-screen-guide-top100-v1";
@@ -383,7 +387,7 @@ function saveTopCache() {
 async function scanCatalog(signal) {
   while (true) {
     const page = state.nextCatalogPage;
-    const shows = await requestJson(`${API_BASE}/shows?page=${page}`, signal, true);
+    const shows = await requestJson(`${API_ROOT}/shows?page=${page}`, signal, true);
     if (shows === null) {
       state.scanComplete = true;
       const storageError = saveTopCache();
@@ -500,7 +504,7 @@ async function handleSearchSubmit(event) {
   setStatus(searchStatus, "Searching TVmaze…");
   try {
     const results = await requestJson(
-      `${API_BASE}/search/shows?q=${encodeURIComponent(query)}`,
+      `${API_ROOT}/search/shows?q=${encodeURIComponent(query)}`,
       controller.signal
     );
     if (!Array.isArray(results)) {
@@ -561,7 +565,7 @@ async function handleScheduleSubmit(event) {
     date: scheduleDate.value,
   });
   try {
-    const episodes = await requestJson(`${API_BASE}/schedule?${query}`, controller.signal);
+    const episodes = await requestJson(`${API_ROOT}/schedule?${query}`, controller.signal);
     if (!Array.isArray(episodes)) {
       throw new Error("TVmaze returned an invalid schedule.");
     }
@@ -636,7 +640,7 @@ async function openShowDetails(showId) {
   }
   try {
     const show = await requestJson(
-      `${API_BASE}/shows/${encodeURIComponent(showId)}?embed=nextepisode`,
+      `${API_ROOT}/shows/${encodeURIComponent(showId)}?embed=nextepisode`,
       controller.signal
     );
     if (!show || typeof show.name !== "string") {

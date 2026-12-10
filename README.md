@@ -19,6 +19,7 @@ files; this README explains what each file does and how to run it.
 | `weather/get_weather.py` | Interactive seven-day forecast with shared request and formatting helpers. |
 | `weather/index.html` | Browser weather app with UK town presets, place search, postcode lookup, and a remembered last location. |
 | `tvmaze/` | Minimal-color browser app for TVmaze show ratings, details, and episode schedules. |
+| `tvmaze_python/app.py` | Standard-library Python server and API proxy for the shared TVmaze browser app. |
 
 ## Code organization
 
@@ -32,7 +33,7 @@ formatter for repeated forecast measurements. `hello.py` stays minimal, while
 ## Requirements
 
 - Python 3 installed and available as `python` in PowerShell.
-- Internet access for either weather app.
+- Internet access for the weather and TVmaze apps.
 - No extra Python packages, weather API key, or account are required.
 
 The weather apps use Open-Meteo. The browser app also uses Postcodes.io to
@@ -153,6 +154,20 @@ project folder:
 Start-Process .\tvmaze\index.html
 ```
 
+To run the same guide through Python, start the local server from the project
+folder:
+
+```powershell
+python .\tvmaze_python\app.py
+```
+
+The Python version serves the existing TVmaze interface and proxies its API
+requests through Python. It uses only the Python standard library, opens the
+guide in your browser, and stops when you press **Ctrl+C** in the terminal.
+Use `python .\tvmaze_python\app.py --no-browser` to start without opening a
+tab, or `python .\tvmaze_python\app.py --port 8001` to choose another local
+port.
+
 Use the **Top rated** tab to build an all-time top 100 from TVmaze's show
 catalog, filter by genre or network/platform, and open a card for its rating,
 usual airtime, runtime, and next listed episode. The ranking sorts TVmaze's
@@ -168,6 +183,7 @@ than providing a complete movie catalog. Its data is provided under the
 
 ## Source and generated files
 
-The Python scripts and the `weather` and `tvmaze` app files are source files.
+The Python scripts and the `weather`, `tvmaze`, and `tvmaze_python` app files
+are source files.
 The cleaned CSV, regional totals CSV, and SVG charts are generated outputs;
 rerun `analyze_sales.py` to regenerate them from `messy_sales.csv`.
