@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6f5">
+  <title>Screen Guide | TVmaze</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="page">
+    <header class="page-header">
+      <p class="eyebrow">TVMAZE SHOW GUIDE</p>
+      <h1>Screen Guide</h1>
+      <p class="intro">Find a show, check its rating and usual airtime, or see what is on today.</p>
+    </header>
+
+    <nav class="tabs" aria-label="Explore TVMaze">
+      <button class="tab-button" type="button" data-panel="top-panel" aria-pressed="true">Top rated</button>
+      <button class="tab-button" type="button" data-panel="search-panel" aria-pressed="false">Search shows</button>
+      <button class="tab-button" type="button" data-panel="schedule-panel" aria-pressed="false">TV schedule</button>
+    </nav>
+
+    <main>
+      <section id="top-panel" class="panel" aria-labelledby="top-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">ALL-TIME LIST</p>
+            <h2 id="top-title">Top 100 by TVmaze rating</h2>
+          </div>
+          <div class="button-row">
+            <button id="scan-button" class="primary-button" type="button">Build all-time Top 100</button>
+            <button id="stop-scan-button" class="secondary-button" type="button" hidden>Pause scan</button>
+          </div>
+        </div>
+        <p class="explanation">
+          TVmaze has no official leaderboard, so this list is calculated from its full show catalog
+          using each show's current average rating. The first scan can take a while; you can pause
+          and resume it. A completed list is saved in this browser.
+        </p>
+        <div class="filters">
+          <div class="field">
+            <label for="top-genre">Genre</label>
+            <select id="top-genre">
+              <option value="">All genres</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="top-platform">Network or platform</label>
+            <select id="top-platform">
+              <option value="">All networks and platforms</option>
+            </select>
+          </div>
+        </div>
+        <p id="top-status" class="status" role="status" aria-live="polite">
+          Start a catalog scan to build the list, or search for a show below.
+        </p>
+        <div id="top-results" class="show-grid" aria-live="polite"></div>
+      </section>
+
+      <section id="search-panel" class="panel" aria-labelledby="search-title" hidden>
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">FIND A PROGRAM</p>
+            <h2 id="search-title">Search shows</h2>
+          </div>
+        </div>
+        <form id="search-form" class="search-form">
+          <div class="field search-query">
+            <label for="search-query">Show name</label>
+            <input id="search-query" name="query" type="search" autocomplete="off"
+                   placeholder="Try a title, such as The Office" required>
+          </div>
+          <div class="field">
+            <label for="search-genre">Filter by genre</label>
+            <select id="search-genre">
+              <option value="">All genres</option>
+            </select>
+          </div>
+          <button class="primary-button" type="submit">Search</button>
+        </form>
+        <p id="search-status" class="status" role="status" aria-live="polite"></p>
+        <div id="search-results" class="show-grid"></div>
+      </section>
+
+      <section id="schedule-panel" class="panel" aria-labelledby="schedule-title" hidden>
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">EPISODE TIMES</p>
+            <h2 id="schedule-title">TV schedule</h2>
+          </div>
+        </div>
+        <p class="explanation">Choose a country and date to see listed episodes and local airtimes.</p>
+        <form id="schedule-form" class="search-form">
+          <div class="field">
+            <label for="schedule-country">Country</label>
+            <select id="schedule-country">
+              <option value="GB">United Kingdom</option>
+              <option value="US">United States</option>
+              <option value="CA">Canada</option>
+              <option value="AU">Australia</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="schedule-date">Date</label>
+            <input id="schedule-date" name="date" type="date" required>
+          </div>
+          <button class="primary-button" type="submit">Show schedule</button>
+        </form>
+        <p id="schedule-status" class="status" role="status" aria-live="polite"></p>
+        <div id="schedule-results" class="show-grid"></div>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      <p>
+        Show and episode data provided by
+        <a href="https://www.tvmaze.com/" target="_blank" rel="noopener noreferrer">TVmaze</a>.
+        <a href="https://www.tvmaze.com/api" target="_blank" rel="noopener noreferrer">API details and license</a>.
+        TVmaze focuses on television shows, not a complete movie catalog.
+      </p>
+    </footer>
+  </div>
+
+  <dialog id="show-dialog" class="show-dialog" aria-labelledby="detail-title">
+    <div class="dialog-header">
+      <h2 id="detail-title">Show details</h2>
+      <form method="dialog">
+        <button class="close-button" type="submit" aria-label="Close show details">Close</button>
+      </form>
+    </div>
+    <p id="detail-status" class="status" role="status" aria-live="polite"></p>
+    <div id="detail-content"></div>
+  </dialog>
+</body>
+</html>
