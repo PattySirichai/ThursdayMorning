@@ -1,13 +1,15 @@
+"""Input, output, parsing, currency, and chart settings for sales analysis."""
+
 from pathlib import Path
 
-
+# Project paths
 BASE_DIR = Path(__file__).resolve().parent
-
 INPUT_FILE = BASE_DIR / "messy_sales.csv"
 CLEANED_FILE = BASE_DIR / "cleaned_sales.csv"
 TOTALS_FILE = BASE_DIR / "sales_totals_by_region.csv"
 CHARTS_DIR = BASE_DIR / "sales_charts"
 
+# Input cleanup and output format
 NUMBER_WORDS = {
     "zero": 0,
     "one": 1,
@@ -25,18 +27,13 @@ DATE_FORMATS = ("%Y-%m-%d", "%d/%m/%Y", "%d-%m-%Y")
 PRICE_CLEANUP_CHARACTERS = ("\u00a3", ",")
 PRODUCT_NAME_OVERRIDES = {"usb-c dock": "USB-C Dock"}
 CSV_FIELDNAMES = (
-    "Date",
-    "Order_ID",
-    "Region",
-    "Salesperson",
-    "Product",
-    "Category",
-    "Quantity",
-    "Unit_Price",
+    "Date", "Order_ID", "Region", "Salesperson",
+    "Product", "Category", "Quantity", "Unit_Price",
 )
 CURRENCY_CODE = "GBP"
 CURRENCY_DECIMAL_PLACES = 2
 
+# Horizontal bar chart layout and styling
 BAR_CHART_WIDTH = 900
 BAR_CHART_LEFT = 220
 BAR_CHART_RIGHT = 110
@@ -59,6 +56,7 @@ REGION_CHART_COLOR = "#1976d2"
 PRODUCT_CHART_TITLE = "Sales revenue by product"
 PRODUCT_CHART_COLOR = "#7e57c2"
 
+# Daily trend chart layout and styling
 TREND_CHART_WIDTH = 960
 TREND_CHART_HEIGHT = 480
 TREND_CHART_LEFT = 80

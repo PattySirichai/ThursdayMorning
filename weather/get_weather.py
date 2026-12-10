@@ -1,3 +1,5 @@
+"""Look up a place and print its seven-day Open-Meteo forecast."""
+
 import json
 import sys
 from datetime import date
@@ -10,6 +12,7 @@ GEOCODING_URL = "https://geocoding-api.open-meteo.com/v1/search"
 FORECAST_URL = "https://api.open-meteo.com/v1/forecast"
 FORECAST_DAYS = 7
 
+# WMO weather codes returned by Open-Meteo.
 WEATHER_DESCRIPTIONS = {
     0: "Clear sky",
     1: "Mainly clear",
@@ -47,6 +50,7 @@ class WeatherServiceError(Exception):
 
 
 def get_json(url):
+    """Fetch and validate one JSON response from a weather endpoint."""
     request = Request(url, headers={"User-Agent": "weather-forecast-script/1.0"})
     try:
         with urlopen(request, timeout=20) as response:
@@ -93,6 +97,7 @@ def location_label(location):
 
 
 def choose_location(locations, input_fn=None, output_fn=None):
+    """Return the sole match or prompt the user to select among matches."""
     input_fn = input if input_fn is None else input_fn
     output_fn = print if output_fn is None else output_fn
 
@@ -137,16 +142,17 @@ def get_forecast(location):
     return payload
 
 
-def daily_value(daily, field, index):
+def daily_value(daily, field, day_index):
     values = daily.get(field)
-    if isinstance(values, list) and index < len(values):
-        return values[index]
+    if isinstance(values, list) and day_index < len(values):
+        return values[day_index]
     return None
 
 
 def format_number(value, unit, decimals=1):
     if isinstance(value, (int, float)) and not isinstance(value, bool):
         return f"{value:.{decimals}f}{unit}"
+    # Keep missing service values visible instead of guessing them.
     return "N/A"
 
 
@@ -159,25 +165,26 @@ def format_date(value):
 
 
 def print_forecast(location, payload):
+    """Print the requested daily weather fields in a readable format."""
     daily = payload["daily"]
     units = payload.get("daily_units", {})
-    location_name = location_label(location)
-    timezone = payload.get("timezone", "local time")
-
-    print(f"\n7-day forecast for {location_name}")
-    print(f"Timezone: {timezone}")
+    print(f"\n{FORECAST_DAYS}-day forecast for {location_label(location)}")
+    print(f"Timezone: {payload.get('timezone', 'local time')}")
     print(
         "Units: temperature C; "
         f"precipitation {units.get('precipitation_sum', 'mm')}; "
         f"maximum wind {units.get('wind_speed_10m_max', 'km/h')}"
     )
 
-    for index, forecast_date in enumerate(daily["time"]):
-        code = daily_value(daily, "weather_code", index)
+    measures = (
+        ("Precipitation chance", "precipitation_probability_max", "%", 0),
+        ("Precipitation total", "precipitation_sum", " mm", 1),
+        ("Maximum wind", "wind_speed_10m_max", " km/h", 1),
+    )
+    for day_index, forecast_date in enumerate(daily["time"]):
+        code = daily_value(daily, "weather_code", day_index)
         try:
-            description = WEATHER_DESCRIPTIONS.get(
-                int(code), f"Unknown conditions (code {code})"
-            )
+            description = WEATHER_DESCRIPTIONS.get(int(code), f"Unknown conditions (code {code})")
         except (TypeError, ValueError):
             description = "Conditions unavailable"
 
@@ -185,21 +192,12 @@ def print_forecast(location, payload):
         print(f"  Conditions: {description}")
         print(
             "  High / low: "
-            f"{format_number(daily_value(daily, 'temperature_2m_max', index), ' C')} / "
-            f"{format_number(daily_value(daily, 'temperature_2m_min', index), ' C')}"
+            f"{format_number(daily_value(daily, 'temperature_2m_max', day_index), ' C')} / "
+            f"{format_number(daily_value(daily, 'temperature_2m_min', day_index), ' C')}"
         )
-        print(
-            "  Precipitation chance: "
-            f"{format_number(daily_value(daily, 'precipitation_probability_max', index), '%', 0)}"
-        )
-        print(
-            "  Precipitation total: "
-            f"{format_number(daily_value(daily, 'precipitation_sum', index), ' mm')}"
-        )
-        print(
-            "  Maximum wind: "
-            f"{format_number(daily_value(daily, 'wind_speed_10m_max', index), ' km/h')}"
-        )
+        for label, field, unit, decimals in measures:
+            value = format_number(daily_value(daily, field, day_index), unit, decimals)
+            print(f"  {label}: {value}")
 
 
 def main():
