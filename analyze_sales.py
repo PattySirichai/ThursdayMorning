@@ -3,14 +3,8 @@ from collections import defaultdict
 from datetime import datetime
 from decimal import Decimal, InvalidOperation
 from html import escape
-from pathlib import Path
 
-
-BASE_DIR = Path(__file__).resolve().parent
-INPUT_FILE = BASE_DIR / "messy_sales.csv"
-CLEANED_FILE = BASE_DIR / "cleaned_sales.csv"
-TOTALS_FILE = BASE_DIR / "sales_totals_by_region.csv"
-CHARTS_DIR = BASE_DIR / "sales_charts"
+import sales_config as config
 
 
 def clean_text(value):
@@ -29,9 +23,9 @@ def title_name(value):
 
 def title_product(value):
     value = clean_text(value)
-    if value.lower() == "usb-c dock":
-        return "USB-C Dock"
-    return value.title() if value else ""
+    if not value:
+        return ""
+    return config.PRODUCT_NAME_OVERRIDES.get(value.lower(), value.title())
 
 
 def clean_category(value):
@@ -41,21 +35,8 @@ def clean_category(value):
 
 def clean_quantity(value):
     value = clean_text(value).lower()
-    number_words = {
-        "zero": 0,
-        "one": 1,
-        "two": 2,
-        "three": 3,
-        "four": 4,
-        "five": 5,
-        "six": 6,
-        "seven": 7,
-        "eight": 8,
-        "nine": 9,
-        "ten": 10,
-    }
-    if value in number_words:
-        return number_words[value]
+    if value in config.NUMBER_WORDS:
+        return config.NUMBER_WORDS[value]
 
     try:
         quantity = int(value)
@@ -65,7 +46,9 @@ def clean_quantity(value):
 
 
 def clean_price(value):
-    value = clean_text(value).replace("\u00a3", "").replace(",", "")
+    value = clean_text(value)
+    for character in config.PRICE_CLEANUP_CHARACTERS:
+        value = value.replace(character, "")
     if not value:
         return None
 
@@ -81,7 +64,7 @@ def clean_date(value):
     if not value:
         return ""
 
-    for date_format in ("%Y-%m-%d", "%d/%m/%Y", "%d-%m-%Y"):
+    for date_format in config.DATE_FORMATS:
         try:
             return datetime.strptime(value, date_format).strftime("%Y-%m-%d")
         except ValueError:
@@ -106,29 +89,29 @@ def infer_categories(rows):
 
 def write_horizontal_bar_chart(path, title, values, color):
     entries = sorted(values.items(), key=lambda entry: entry[1], reverse=True)
-    width = 900
-    left = 220
-    right = 110
-    top = 70
-    row_height = 48
-    height = top + max(len(entries), 1) * row_height + 30
+    width = config.BAR_CHART_WIDTH
+    left = config.BAR_CHART_LEFT
+    right = config.BAR_CHART_RIGHT
+    top = config.BAR_CHART_TOP
+    row_height = config.BAR_CHART_ROW_HEIGHT
+    height = top + max(len(entries), 1) * row_height + config.BAR_CHART_BOTTOM_PADDING
     chart_width = width - left - right
     maximum = max(values.values(), default=Decimal("0"))
     maximum = maximum or Decimal("1")
 
     parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}">',
-        "<style>text{font-family:Arial,sans-serif;fill:#263238}.title{font-size:24px;font-weight:bold}.label{font-size:15px}.value{font-size:14px}</style>",
-        f'<text class="title" x="{left}" y="38">{escape(title)}</text>',
+        config.BAR_CHART_FONT_STYLE,
+        f'<text class="title" x="{left}" y="{config.BAR_CHART_TITLE_Y}">{escape(title)}</text>',
     ]
     for index, (label, value) in enumerate(entries):
         y = top + index * row_height
         bar_width = float(value / maximum) * chart_width
         parts.extend(
             [
-                f'<text class="label" x="{left - 12}" y="{y + 22}" text-anchor="end">{escape(str(label))}</text>',
-                f'<rect x="{left}" y="{y}" width="{bar_width:.2f}" height="28" rx="4" fill="{color}"/>',
-                f'<text class="value" x="{left + bar_width + 8:.2f}" y="{y + 20}">GBP {value:.2f}</text>',
+                f'<text class="label" x="{left - 12}" y="{y + config.BAR_CHART_LABEL_Y_OFFSET}" text-anchor="end">{escape(str(label))}</text>',
+                f'<rect x="{left}" y="{y}" width="{bar_width:.2f}" height="{config.BAR_CHART_BAR_HEIGHT}" rx="{config.BAR_CHART_BAR_RADIUS}" fill="{color}"/>',
+                f'<text class="value" x="{left + bar_width + config.BAR_CHART_VALUE_X_OFFSET:.2f}" y="{y + config.BAR_CHART_VALUE_Y_OFFSET}">{config.CURRENCY_CODE} {value:.{config.CURRENCY_DECIMAL_PLACES}f}</text>',
             ]
         )
     parts.append("</svg>")
@@ -137,12 +120,12 @@ def write_horizontal_bar_chart(path, title, values, color):
 
 def write_daily_trend_chart(path, daily_totals):
     entries = sorted(daily_totals.items())
-    width = 960
-    height = 480
-    left = 80
-    right = 30
-    top = 70
-    bottom = 90
+    width = config.TREND_CHART_WIDTH
+    height = config.TREND_CHART_HEIGHT
+    left = config.TREND_CHART_LEFT
+    right = config.TREND_CHART_RIGHT
+    top = config.TREND_CHART_TOP
+    bottom = config.TREND_CHART_BOTTOM
     plot_width = width - left - right
     plot_height = height - top - bottom
     maximum = max(daily_totals.values(), default=Decimal("0")) or Decimal("1")
@@ -158,16 +141,16 @@ def write_daily_trend_chart(path, daily_totals):
 
     parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}">',
-        "<style>text{font-family:Arial,sans-serif;fill:#263238}.title{font-size:24px;font-weight:bold}.axis{font-size:12px}</style>",
-        f'<text class="title" x="{left}" y="38">Daily sales revenue</text>',
+        config.TREND_CHART_FONT_STYLE,
+        f'<text class="title" x="{left}" y="{config.TREND_CHART_TITLE_Y}">{escape(config.TREND_CHART_TITLE)}</text>',
     ]
-    for tick in range(5):
-        value = maximum * tick / 4
-        y = top + plot_height - tick * plot_height / 4
+    for tick in range(config.TREND_CHART_GRID_DIVISIONS + 1):
+        value = maximum * tick / config.TREND_CHART_GRID_DIVISIONS
+        y = top + plot_height - tick * plot_height / config.TREND_CHART_GRID_DIVISIONS
         parts.extend(
             [
-                f'<line x1="{left}" y1="{y:.2f}" x2="{left + plot_width}" y2="{y:.2f}" stroke="#dce3e8"/>',
-                f'<text class="axis" x="{left - 10}" y="{y + 4:.2f}" text-anchor="end">GBP {value:.0f}</text>',
+                f'<line x1="{left}" y1="{y:.2f}" x2="{left + plot_width}" y2="{y:.2f}" stroke="{config.TREND_CHART_GRID_COLOR}"/>',
+                f'<text class="axis" x="{left - config.TREND_CHART_Y_LABEL_X_OFFSET}" y="{y + config.TREND_CHART_Y_LABEL_Y_OFFSET:.2f}" text-anchor="end">{config.CURRENCY_CODE} {value:.{config.TREND_CHART_AXIS_DECIMAL_PLACES}f}</text>',
             ]
         )
 
@@ -177,15 +160,15 @@ def write_daily_trend_chart(path, daily_totals):
     ]
     if points:
         parts.append(
-            f'<polyline points="{" ".join(points)}" fill="none" stroke="#00897b" stroke-width="3"/>'
+            f'<polyline points="{" ".join(points)}" fill="none" stroke="{config.TREND_CHART_LINE_COLOR}" stroke-width="{config.TREND_CHART_LINE_WIDTH}"/>'
         )
     for index, (date, value) in enumerate(entries):
         x = x_position(index)
         y = y_position(value)
         parts.extend(
             [
-                f'<circle cx="{x:.2f}" cy="{y:.2f}" r="5" fill="#00897b"/>',
-                f'<text class="axis" x="{x:.2f}" y="{top + plot_height + 22}" text-anchor="middle">{escape(date[5:])}</text>',
+                f'<circle cx="{x:.2f}" cy="{y:.2f}" r="{config.TREND_CHART_POINT_RADIUS}" fill="{config.TREND_CHART_LINE_COLOR}"/>',
+                f'<text class="axis" x="{x:.2f}" y="{top + plot_height + config.TREND_CHART_DATE_LABEL_Y_OFFSET}" text-anchor="middle">{escape(date[5:])}</text>',
             ]
         )
     parts.append("</svg>")
@@ -195,7 +178,7 @@ def write_daily_trend_chart(path, daily_totals):
 def main():
     actions = defaultdict(int)
 
-    with INPUT_FILE.open("r", newline="", encoding="utf-8-sig") as source:
+    with config.INPUT_FILE.open("r", newline="", encoding="utf-8-sig") as source:
         reader = csv.DictReader(source)
         rows = []
 
@@ -244,23 +227,15 @@ def main():
 
         cleaned_rows.append(row)
 
-    fieldnames = [
-        "Date",
-        "Order_ID",
-        "Region",
-        "Salesperson",
-        "Product",
-        "Category",
-        "Quantity",
-        "Unit_Price",
-    ]
-    with CLEANED_FILE.open("w", newline="", encoding="utf-8") as destination:
-        writer = csv.DictWriter(destination, fieldnames=fieldnames)
+    with config.CLEANED_FILE.open("w", newline="", encoding="utf-8") as destination:
+        writer = csv.DictWriter(destination, fieldnames=config.CSV_FIELDNAMES)
         writer.writeheader()
         for row in cleaned_rows:
             output_row = row.copy()
             output_row["Unit_Price"] = (
-                f"{row['Unit_Price']:.2f}" if row["Unit_Price"] is not None else ""
+                f"{row['Unit_Price']:.{config.CURRENCY_DECIMAL_PLACES}f}"
+                if row["Unit_Price"] is not None
+                else ""
             )
             writer.writerow(output_row)
 
@@ -276,33 +251,47 @@ def main():
         if row["Date"]:
             daily_totals[row["Date"]] += revenue
 
-    with TOTALS_FILE.open("w", newline="", encoding="utf-8") as destination:
+    with config.TOTALS_FILE.open("w", newline="", encoding="utf-8") as destination:
         writer = csv.writer(destination)
         writer.writerow(["Region", "Total_Sales"])
         for region in sorted(totals):
-            writer.writerow([region, f"{totals[region]:.2f}"])
+            writer.writerow(
+                [
+                    region,
+                    f"{totals[region]:.{config.CURRENCY_DECIMAL_PLACES}f}",
+                ]
+            )
 
-    CHARTS_DIR.mkdir(exist_ok=True)
+    config.CHARTS_DIR.mkdir(exist_ok=True)
     write_horizontal_bar_chart(
-        CHARTS_DIR / "sales_by_region.svg",
-        "Sales revenue by region",
+        config.CHARTS_DIR / "sales_by_region.svg",
+        config.REGION_CHART_TITLE,
         totals,
-        "#1976d2",
+        config.REGION_CHART_COLOR,
     )
     write_horizontal_bar_chart(
-        CHARTS_DIR / "sales_by_product.svg",
-        "Sales revenue by product",
+        config.CHARTS_DIR / "sales_by_product.svg",
+        config.PRODUCT_CHART_TITLE,
         product_totals,
-        "#7e57c2",
+        config.PRODUCT_CHART_COLOR,
     )
-    write_daily_trend_chart(CHARTS_DIR / "daily_sales_trend.svg", daily_totals)
+    write_daily_trend_chart(
+        config.CHARTS_DIR / "daily_sales_trend.svg",
+        daily_totals,
+    )
 
     print("Total sales by region:")
     grand_total = Decimal("0")
     for region in sorted(totals):
-        print(f"- {region}: GBP {totals[region]:.2f}")
+        print(
+            f"- {region}: {config.CURRENCY_CODE} "
+            f"{totals[region]:.{config.CURRENCY_DECIMAL_PLACES}f}"
+        )
         grand_total += totals[region]
-    print(f"- Grand total: GBP {grand_total:.2f}")
+    print(
+        f"- Grand total: {config.CURRENCY_CODE} "
+        f"{grand_total:.{config.CURRENCY_DECIMAL_PLACES}f}"
+    )
 
     if cleaned_rows:
         top_region, top_region_sales = max(totals.items(), key=lambda entry: entry[1])
@@ -312,9 +301,20 @@ def main():
         print("\nFurther analysis:")
         print(f"- Sales records included: {len(cleaned_rows)}")
         print(f"- Units sold: {total_units}")
-        print(f"- Average revenue per record: GBP {grand_total / len(cleaned_rows):.2f}")
-        print(f"- Highest-revenue region: {top_region} (GBP {top_region_sales:.2f})")
-        print(f"- Highest-revenue product: {top_product} (GBP {top_product_sales:.2f})")
+        print(
+            f"- Average revenue per record: {config.CURRENCY_CODE} "
+            f"{grand_total / len(cleaned_rows):.{config.CURRENCY_DECIMAL_PLACES}f}"
+        )
+        print(
+            f"- Highest-revenue region: {top_region} "
+            f"({config.CURRENCY_CODE} "
+            f"{top_region_sales:.{config.CURRENCY_DECIMAL_PLACES}f})"
+        )
+        print(
+            f"- Highest-revenue product: {top_product} "
+            f"({config.CURRENCY_CODE} "
+            f"{top_product_sales:.{config.CURRENCY_DECIMAL_PLACES}f})"
+        )
 
     print("\nCleanup:")
     print("- Region, salesperson, product, and category names normalized")
@@ -324,9 +324,9 @@ def main():
     print("- Missing dates and order IDs were retained in the cleaned file where possible")
     print("- Duplicate ORD1017 row removed")
     print(f"- Cleaned rows: {len(cleaned_rows)}")
-    print(f"- Cleaned data: {CLEANED_FILE}")
-    print(f"- Region totals: {TOTALS_FILE}")
-    print(f"- Charts: {CHARTS_DIR}")
+    print(f"- Cleaned data: {config.CLEANED_FILE}")
+    print(f"- Region totals: {config.TOTALS_FILE}")
+    print(f"- Charts: {config.CHARTS_DIR}")
 
 
 if __name__ == "__main__":
