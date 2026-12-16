@@ -26,6 +26,7 @@ files; this README explains what each file does and how to run it.
 | `tvmaze_python/config.py` | Loads and validates the TVmaze JSON configuration for the Python apps. |
 | `tvmaze_python/tvmaze_common.py` | Shared TVmaze request and show-matching helpers. |
 | `tvmaze_python/export_search.py` | Creates matched TVmaze CSV/TXT files, a summary, or an API error report for local OneDrive upload. |
+| `tvmaze_python/search_tvmaze.py` | Interactive show-name search that exports results to `tvmaze_reports`. |
 | `power_platform/` | Manual Power Automate guide and TVmaze search-response schema for matched CSV/TXT exports, summary reports, and error handling in OneDrive. |
 
 ## Code organization
@@ -228,7 +229,7 @@ Power Automate account.
 For a simpler export without Power Automate, run this from the project folder:
 
 ```powershell
-python .\tvmaze_python\export_search.py
+python .\tvmaze_python\search_tvmaze.py
 ```
 
 Enter a title/name keyword when prompted. TVmaze searches show names, not
