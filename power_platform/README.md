@@ -1,5 +1,36 @@
 # TVmaze Power Automate export
 
+## Email UI test reports
+
+The Python UI test runner saves each report in the workspace and, when the
+OneDrive sync client is available, copies it to `OneDrive\TVmaze` using a unique
+`ui_test_report_*.txt` filename. Create an **Automated cloud flow** with these
+standard connectors:
+
+1. Use **OneDrive for Business — When a file is created (properties only)**.
+   Select the `/TVmaze` folder.
+2. Add a **Condition** so only notification reports continue:
+   - Left value: the trigger's **Name**.
+   - Operator: **starts with**.
+   - Right value: `ui_test_report_`.
+3. In the **If yes** branch, add **OneDrive for Business — Get file content**
+   and select the trigger's **Identifier**.
+4. Add **Office 365 Outlook — Send an email (V2)**:
+   - **To:** your chosen recipient address (configure privately in Power Automate).
+   - **Subject:** `TVmaze UI test results ready`
+   - **Body:** `The latest TVmaze UI test report is attached.`
+   - **Attachment Name:** the trigger's **Name**
+   - **Attachment Content:** the output of **Get file content**
+5. Save the flow and run the UI test once. Confirm a successful flow run and
+   check the recipient's Inbox.
+
+The app's OneDrive sync directory is selected from the `OneDriveCommercial` or
+`OneDrive` environment variable. The watched folder should therefore be
+available to the OneDrive desktop client at `OneDrive\TVmaze`. If that folder
+does not sync to the same Microsoft 365 account used by Power Automate, the
+local report still saves in the workspace, but the email flow will not trigger.
+This email flow is separate from the manual TVmaze export flow below.
+
 This guide describes a manual Power Automate flow that searches TVmaze, keeps shows matching **any** of these rules, and saves the results to OneDrive:
 
 - The show is in the Drama genre.

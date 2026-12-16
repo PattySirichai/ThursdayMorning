@@ -7,6 +7,7 @@
   <title>Screen Guide | TVmaze</title>
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
+  <script src="ui_test_scripts/ui_tests.js" defer></script>
 </head>
 <body>
   <div class="page">
@@ -20,6 +21,7 @@
       <button class="tab-button" type="button" data-panel="top-panel" aria-pressed="true">Top rated</button>
       <button class="tab-button" type="button" data-panel="search-panel" aria-pressed="false">Search shows</button>
       <button class="tab-button" type="button" data-panel="schedule-panel" aria-pressed="false">TV schedule</button>
+      <button class="tab-button" type="button" data-panel="ui-tests-panel" aria-pressed="false">UI tests</button>
     </nav>
 
     <main>
@@ -68,9 +70,9 @@
         </div>
         <form id="search-form" class="search-form">
           <div class="field search-query">
-            <label for="search-query">Show name</label>
+            <label for="search-query">Title/name keyword</label>
             <input id="search-query" name="query" type="search" autocomplete="off"
-                   placeholder="Try a title, such as The Office" required>
+                   placeholder="Try a title or keyword, such as The Office" required>
           </div>
           <div class="field">
             <label for="search-genre">Filter by genre</label>
@@ -111,6 +113,28 @@
         </form>
         <p id="schedule-status" class="status" role="status" aria-live="polite"></p>
         <div id="schedule-results" class="show-grid"></div>
+      </section>
+
+      <section id="ui-tests-panel" class="panel" aria-labelledby="ui-tests-title" hidden>
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">AUTOMATED CHECKS</p>
+            <h2 id="ui-tests-title">TVmaze UI tests</h2>
+          </div>
+          <button id="run-ui-tests" class="primary-button" type="button">Run UI tests</button>
+        </div>
+        <p class="explanation">
+          Checks the configuration, live search data, keyword and rating matches,
+          export files, search and genre filtering, show details, the schedule,
+          and Top Rated scanning. Results appear here, in the Python server
+          terminal, and in a timestamped results folder. The optional Power
+          Automate check is skipped because no flow is connected. Tests use the
+          live TVmaze service.
+        </p>
+        <p id="ui-test-status" class="status" role="status" aria-live="polite">
+          Start the guide with Python to enable terminal test logs.
+        </p>
+        <ul id="ui-test-results" class="ui-test-results" aria-live="polite"></ul>
       </section>
     </main>
 

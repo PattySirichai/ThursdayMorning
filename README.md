@@ -19,7 +19,11 @@ files; this README explains what each file does and how to run it.
 | `weather/get_weather.py` | Interactive seven-day forecast with shared request and formatting helpers. |
 | `weather/index.html` | Browser weather app with UK town presets, place search, postcode lookup, and a remembered last location. |
 | `tvmaze/` | Minimal-color browser app for TVmaze show ratings, details, and episode schedules. |
+| `tvmaze/ui_test_scripts/ui_tests.js` | UI-triggered functional checklist, with on-page pass/fail results and terminal logging. |
+| `tvmaze/report/` | Timestamped UI test reports and their test-run export files. |
 | `tvmaze_python/app.py` | Standard-library Python server and API proxy for the shared TVmaze browser app. |
+| `tvmaze_python/config.json` | Editable TVmaze API, paths, search rules, export, UI test, and server settings. |
+| `tvmaze_python/config.py` | Loads and validates the TVmaze JSON configuration for the Python apps. |
 | `tvmaze_python/tvmaze_common.py` | Shared TVmaze request and show-matching helpers. |
 | `tvmaze_python/export_search.py` | Creates matched TVmaze CSV/TXT files, a summary, or an API error report for local OneDrive upload. |
 | `power_platform/` | Manual Power Automate guide and TVmaze search-response schema for matched CSV/TXT exports, summary reports, and error handling in OneDrive. |
@@ -37,7 +41,8 @@ formatter for repeated forecast measurements. `hello.py` stays minimal, while
 
 - Python 3 installed and available as `python` in PowerShell.
 - Internet access for the weather and TVmaze apps.
-- No extra Python packages, weather API key, or account are required.
+- No extra packages, weather API key, or account are needed to run the apps.
+- `pytest` is needed only to run the automated Python tests.
 
 The weather apps use Open-Meteo. The browser app also uses Postcodes.io to
 resolve UK postcodes. Search terms/postcodes and coordinates are sent to those
@@ -166,7 +171,8 @@ python .\tvmaze_python\app.py
 
 The Python version serves the existing TVmaze interface and proxies its API
 requests through Python. It uses only the Python standard library, opens the
-guide in your browser, and stops when you press **Ctrl+C** in the terminal.
+guide in a new window of your system's default browser (outside VS Code's
+embedded browser), and stops when you press **Ctrl+C** in the terminal.
 Use `python .\tvmaze_python\app.py --no-browser` to start without opening a
 tab, or `python .\tvmaze_python\app.py --port 8001` to choose another local
 port.
@@ -186,6 +192,31 @@ access but no account or API key. TVmaze focuses on television shows rather
 than providing a complete movie catalog. Its data is provided under the
 [TVmaze API license](https://www.tvmaze.com/api).
 
+#### Run the UI test checklist
+
+Start the guide with the Python server, open the **UI tests** tab, and select
+**Run UI tests**. The runner checks that `config.json` exists and loads, TVmaze
+returns search data, titles match the configured test keyword, a matching show
+meets the configured rating threshold, and the exporter creates non-empty
+output files. It also checks browser search/filtering, show details, the
+schedule, and a first-page Top Rated scan with filtering and pause behavior.
+
+Each check appears as **PASS**, **FAIL**, or **SKIP** in the browser and is
+printed in the Python server terminal. The test script is kept separately in
+`tvmaze\ui_test_scripts`. Each run creates a dedicated folder under
+`tvmaze\report`, named `UI Test results DD-MM-YY HH-MM` (for example,
+`UI Test results 16-12-26 11-34`). Windows does not permit `/` or `:` in
+folder names, so hyphens replace those separators. The folder contains the
+test report and export files. Reports record the checklist, issues found, and
+resolution or follow-up. Failed checks are documented but are not automatically
+repaired. When the OneDrive sync folder is available, the Python server also
+copies each completed report to `OneDrive\TVmaze` for the email notification
+flow. Configure the flow's recipient address privately in Power Automate.
+See the [Power Platform guide](./power_platform/README.md) to create or verify
+the standard-connector flow in your Microsoft account.
+The test button is disabled when the page is opened directly as a file because
+it cannot save terminal logs or reports.
+
 For a manual Power Automate flow that exports only matching TVmaze search
 results as CSV and TXT, creates a separate summary report, and writes an error
 report if a run fails, follow the
@@ -200,12 +231,26 @@ For a simpler export without Power Automate, run this from the project folder:
 python .\tvmaze_python\export_search.py
 ```
 
-Enter a show name when prompted. The script saves matching CSV/TXT files and a
-separate summary in `tvmaze_reports`; on an API failure, it saves an error TXT
-there instead. To put the reports in OneDrive, open OneDrive in your browser,
-go to **My files**, and upload the files from `tvmaze_reports` (create a
-`TVmaze` folder there first if you want to keep them together). This local
-method does not require Power Automate or its HTTP connector.
+Enter a title/name keyword when prompted. TVmaze searches show names, not
+descriptions or the full catalog. The script exports every show returned by
+that search to a CSV with name, rating, network/platform, usual airtime,
+language, genres, and URL; missing details appear as `N/A`. It also saves a
+readable TXT copy, a summary, and diagnostics in `tvmaze_reports`. If the API
+request fails, it saves an error TXT report instead. This local method does not
+require Power Automate or its HTTP connector.
+
+#### Run the Python tests
+
+Install pytest if it is not already available, then run the offline TVmaze
+tests from the project folder:
+
+```powershell
+python -m pip install pytest
+python -m pytest -v .\tvmaze_python\tests
+```
+
+The TVmaze API calls are mocked in these tests, so they do not send requests to
+the live service.
 
 ## Source and generated files
 

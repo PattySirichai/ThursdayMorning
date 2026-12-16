@@ -527,14 +527,14 @@ function getSearchHighlights(shows) {
   return highlights;
 }
 
-// Search TVmaze by show name and display the returned matches.
+// Search TVmaze by title/name keyword and display the returned matches.
 async function handleSearchSubmit(event) {
   event.preventDefault();
   searchHighlights.replaceChildren();
   searchHighlights.hidden = true;
   const query = searchQuery.value.trim();
   if (!query) {
-    setStatus(searchStatus, "Enter a show name to search.", "warning");
+    setStatus(searchStatus, "Enter a title/name keyword to search.", "warning");
     return;
   }
   if (state.searchController) {

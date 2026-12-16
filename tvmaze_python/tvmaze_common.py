@@ -1,34 +1,51 @@
 """Shared TVmaze API and search-matching helpers."""
 
 import json
+from typing import Any
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
-
-API_BASE = "https://api.tvmaze.com"
-HIGH_RATING_THRESHOLD = 7
-SEARCH_HIGHLIGHT_MESSAGES = (
-    "Drama match found",
-    "High rated show found",
-    "English show found",
-)
+if __package__:
+    from .config import (
+        API_TIMEOUT_SECONDS,
+        API_USER_AGENT,
+        HIGH_RATING_THRESHOLD,
+        SEARCH_HIGHLIGHT_MESSAGES,
+    )
+else:
+    from config import (
+        API_TIMEOUT_SECONDS,
+        API_USER_AGENT,
+        HIGH_RATING_THRESHOLD,
+        SEARCH_HIGHLIGHT_MESSAGES,
+    )
 
 
 class TVMazeServiceError(Exception):
     """Represent a connection or response error from TVmaze."""
 
 
-def request_tvmaze_json(url):
-    """Fetch one TVmaze response and return its status and decoded JSON."""
+def request_tvmaze_json(url: str) -> tuple[int, Any]:
+    """Fetch one TVmaze response and return its status and decoded JSON.
+
+    Args:
+        url: Fully formed TVmaze API endpoint URL.
+
+    Returns:
+        The HTTP status code and decoded JSON response.
+
+    Raises:
+        TVMazeServiceError: If the request fails or the response is invalid.
+    """
     request = Request(
         url,
         headers={
             "Accept": "application/json",
-            "User-Agent": "ThursdayMorning-TVmaze/1.0",
+            "User-Agent": API_USER_AGENT,
         },
     )
     try:
-        with urlopen(request, timeout=20) as response:
+        with urlopen(request, timeout=API_TIMEOUT_SECONDS) as response:
             return response.status, json.load(response)
     except HTTPError as error:
         return error.code, {"error": f"TVmaze returned HTTP {error.code}."}
@@ -42,8 +59,15 @@ def request_tvmaze_json(url):
         raise TVMazeServiceError("TVmaze returned invalid JSON.") from error
 
 
-def get_show_match_categories(show):
-    """Return each search rule matched by one show's data."""
+def get_show_match_categories(show: Any) -> tuple[str, ...]:
+    """Return each search rule matched by one show's data.
+
+    Args:
+        show: TVmaze show data to evaluate.
+
+    Returns:
+        The configured category messages matched by the show.
+    """
     if not isinstance(show, dict):
         return ()
 
@@ -71,8 +95,15 @@ def get_show_match_categories(show):
     return tuple(categories)
 
 
-def get_search_highlights(results):
-    """Return one message for each category matched by the search results."""
+def get_search_highlights(results: Any) -> list[str]:
+    """Return one message for each category matched by the search results.
+
+    Args:
+        results: Raw records returned by a TVmaze search endpoint.
+
+    Returns:
+        Configured messages for categories present in the search results.
+    """
     matched_categories = set()
     if isinstance(results, list):
         for result in results:

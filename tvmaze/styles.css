@@ -239,6 +239,39 @@ select {
   margin-top: 4px;
 }
 
+.ui-test-results {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ui-test-results li {
+  padding: 9px 12px;
+  border-left: 3px solid var(--border);
+  border-radius: 4px;
+  background: var(--surface);
+}
+
+.ui-test-results li[data-result="pass"] {
+  border-left-color: var(--accent-dark);
+}
+
+.ui-test-results li[data-result="fail"] {
+  border-left-color: var(--error);
+}
+
+.ui-test-results li[data-result="skip"] {
+  border-left-color: var(--warning);
+}
+
+.primary-button:disabled,
+.secondary-button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
 .show-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
