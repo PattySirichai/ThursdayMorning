@@ -1,5 +1,5 @@
 {
-  "leagues": ["sco.1", "eng.1", "esp.1"],
+  "leagues": ["sco.1","eng.1","esp.1"],
   "days_back": 14,
   "team_filter": "",
   "output_file": "football_report.txt",

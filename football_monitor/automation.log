@@ -80,3 +80,15 @@
 2026-12-17 11:17:34,228 | INFO | Number of matches processed: 52
 2026-12-17 11:17:34,228 | INFO | Output file created: C:\Users\Admin\OneDrive - QA Tenancies\Desktop\Python 1\football_monitor\football_report.txt
 2026-12-17 11:17:34,229 | INFO | HTML report created: C:\Users\Admin\OneDrive - QA Tenancies\Desktop\Python 1\football_monitor\football_report.html
+2026-12-17 11:23:27,308 | INFO | Script started
+2026-12-17 11:23:27,312 | INFO | League selected: eng.1
+2026-12-17 11:23:42,538 | INFO | Total matches for league eng.1: 21
+2026-12-17 11:23:42,551 | INFO | Number of matches processed: 21
+2026-12-17 11:23:42,552 | INFO | Output file created: C:\Users\Admin\OneDrive - QA Tenancies\Desktop\Python 1\football_monitor\football_report.txt
+2026-12-17 11:23:42,553 | INFO | HTML report created: C:\Users\Admin\OneDrive - QA Tenancies\Desktop\Python 1\football_monitor\football_report.html
+2026-12-17 11:26:14,144 | INFO | Script started
+2026-12-17 11:26:14,148 | INFO | League selected: eng.1
+2026-12-17 11:26:28,676 | INFO | Total matches for league eng.1: 21
+2026-12-17 11:26:28,684 | INFO | Number of matches processed: 0
+2026-12-17 11:26:28,685 | INFO | Output file created: C:\Users\Admin\OneDrive - QA Tenancies\Desktop\Python 1\football_monitor\football_report.txt
+2026-12-17 11:26:28,685 | INFO | HTML report created: C:\Users\Admin\OneDrive - QA Tenancies\Desktop\Python 1\football_monitor\football_report.html
