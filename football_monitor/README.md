@@ -126,3 +126,38 @@ interactive HTML uses plain JavaScript and runs locally in a browser.
 The code does not specify a support contact or named owner. For troubleshooting,
 review `football_monitor\automation.log` and the configuration values. Changes
 to the script should be tested with the pytest command above.
+
+## Email Pass/Fail report (new)
+
+After every run, `football_monitor.py` calls `send_report()` from `email_report.py`.
+
+What it does:
+1. Checks 4 results: API returned data, Report created, Team filter worked, Configuration loaded.
+2. Appends the results with the run date/time to `test_results.txt`.
+3. Sends an HTML email (table with green Pass / red Fail) through the local Outlook app.
+
+Settings in `config.json`:
+
+| Key | Example | Meaning |
+| --- | --- | --- |
+| `send_email` | `true` | Turn the email on or off |
+| `email_to` | `app13@QAdelegate01007261.onmicrosoft.com` | Who receives the report |
+
+Requirements:
+- Outlook desktop must be installed and signed in.
+- Install pywin32: `python -m pip install pywin32`
+
+Run on its own (without fetching matches): `python football_monitor\email_report.py`
+
+Common issues:
+
+| Problem | Fix |
+| --- | --- |
+| No email sent, no error | `config.json` is invalid or `send_email` is false |
+| "Report created" is Fail | Run `football_monitor.py` first (report must be under 5 minutes old) |
+| `No module named win32com` | Run `python -m pip install pywin32` |
+
+## Interactive results page (new)
+
+`football_report.html` shows all matches for the `leagues` list over the last `days_back` days.
+Open it in a browser to filter by team, league, date, status, or big wins only.
