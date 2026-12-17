@@ -161,3 +161,36 @@ Common issues:
 
 `football_report.html` shows all matches for the `leagues` list over the last `days_back` days.
 Open it in a browser to filter by team, league, date, status, or big wins only.
+
+## Automated full test run (new)
+
+`run_all_tests.py` runs every Part 6 test case automatically and emails one summary.
+
+How it works:
+1. Backs up `config.json`, then changes it for each test case.
+2. Runs `football_monitor.py` for each case (no email per run).
+3. Restores the original `config.json` at the end, even if a test fails.
+4. Appends the results to `test_results.txt` and sends one summary email.
+
+Test cases:
+
+| Test case | Expected result |
+| --- | --- |
+| Scottish league (`sco.1`) | Only sco.1 matches |
+| English league (`eng.1`) | Only eng.1 matches |
+| Valid team (`Celtic`) | Only Celtic matches |
+| Invalid team (`Zzzz FC`) | 0 matches, no crash |
+| Missing config file | Error logged, exit code 1 |
+
+Run: `python football_monitor\run_all_tests.py` (takes about 1 to 2 minutes)
+
+Bug found by this test: the script returned exit code 0 when `config.json` was missing,
+so a scheduler would think it succeeded. Fixed by using `raise SystemExit(main())`.
+
+## Known limitations
+
+- ESPN only returns one day per request, so a long `days_back` makes the run slower.
+- The ESPN API is public and unofficial, so its format may change without notice.
+- Email needs the Outlook desktop app signed in on the same machine (Windows only).
+- Team filter is a simple text match, for example "City" matches several teams.
+- Do not edit `config.json` while `run_all_tests.py` is running.

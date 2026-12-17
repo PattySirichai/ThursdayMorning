@@ -92,3 +92,104 @@
 2026-12-17 11:26:28,684 | INFO | Number of matches processed: 0
 2026-12-17 11:26:28,685 | INFO | Output file created: C:\Users\Admin\OneDrive - QA Tenancies\Desktop\Python 1\football_monitor\football_report.txt
 2026-12-17 11:26:28,685 | INFO | HTML report created: C:\Users\Admin\OneDrive - QA Tenancies\Desktop\Python 1\football_monitor\football_report.html
+2026-12-17 11:30:28,213 | INFO | Script started
+2026-12-17 11:30:28,218 | INFO | League selected: sco.1
+2026-12-17 11:30:46,309 | INFO | Total matches for league sco.1: 10
+2026-12-17 11:30:46,310 | INFO | League selected: eng.1
+2026-12-17 11:31:03,216 | INFO | Total matches for league eng.1: 21
+2026-12-17 11:31:03,217 | INFO | League selected: esp.1
+2026-12-17 11:31:17,212 | INFO | Total matches for league esp.1: 21
+2026-12-17 11:31:17,224 | INFO | Number of matches processed: 52
+2026-12-17 11:31:17,225 | INFO | Output file created: C:\Users\Admin\OneDrive - QA Tenancies\Desktop\Python 1\football_monitor\football_report.txt
+2026-12-17 11:31:17,225 | INFO | HTML report created: C:\Users\Admin\OneDrive - QA Tenancies\Desktop\Python 1\football_monitor\football_report.html
+2026-12-17 11:37:27,857 | INFO | Script started
+2026-12-17 11:37:27,878 | INFO | League selected: sco.1
+2026-12-17 11:37:43,332 | INFO | Total matches for league sco.1: 10
+2026-12-17 11:37:43,336 | INFO | Number of matches processed: 10
+2026-12-17 11:37:43,336 | INFO | Output file created: C:\Users\Admin\OneDrive - QA Tenancies\Desktop\Python 1\football_monitor\football_report.txt
+2026-12-17 11:37:43,337 | INFO | HTML report created: C:\Users\Admin\OneDrive - QA Tenancies\Desktop\Python 1\football_monitor\football_report.html
+2026-12-17 11:37:43,991 | INFO | Script started
+2026-12-17 11:37:43,995 | INFO | League selected: eng.1
+2026-12-17 11:38:03,656 | INFO | Total matches for league eng.1: 21
+2026-12-17 11:38:03,670 | INFO | Number of matches processed: 21
+2026-12-17 11:38:03,670 | INFO | Output file created: C:\Users\Admin\OneDrive - QA Tenancies\Desktop\Python 1\football_monitor\football_report.txt
+2026-12-17 11:38:03,671 | INFO | HTML report created: C:\Users\Admin\OneDrive - QA Tenancies\Desktop\Python 1\football_monitor\football_report.html
+2026-12-17 11:38:04,304 | INFO | Script started
+2026-12-17 11:38:04,308 | INFO | League selected: sco.1
+2026-12-17 11:38:23,636 | INFO | Total matches for league sco.1: 10
+2026-12-17 11:38:23,642 | INFO | Number of matches processed: 1
+2026-12-17 11:38:23,642 | INFO | Output file created: C:\Users\Admin\OneDrive - QA Tenancies\Desktop\Python 1\football_monitor\football_report.txt
+2026-12-17 11:38:23,643 | INFO | HTML report created: C:\Users\Admin\OneDrive - QA Tenancies\Desktop\Python 1\football_monitor\football_report.html
+2026-12-17 11:38:24,253 | INFO | Script started
+2026-12-17 11:38:24,257 | INFO | League selected: sco.1
+2026-12-17 11:38:40,182 | INFO | Total matches for league sco.1: 10
+2026-12-17 11:38:40,187 | INFO | Number of matches processed: 0
+2026-12-17 11:38:40,187 | INFO | Output file created: C:\Users\Admin\OneDrive - QA Tenancies\Desktop\Python 1\football_monitor\football_report.txt
+2026-12-17 11:38:40,188 | INFO | HTML report created: C:\Users\Admin\OneDrive - QA Tenancies\Desktop\Python 1\football_monitor\football_report.html
+2026-12-17 11:38:41,007 | INFO | Script started
+2026-12-17 11:38:41,009 | ERROR | Missing config file: C:\Users\Admin\OneDrive - QA Tenancies\Desktop\Python 1\football_monitor\config.json
+2026-12-17 11:38:41,011 | ERROR | Football monitor failed: Configuration file not found: C:\Users\Admin\OneDrive - QA Tenancies\Desktop\Python 1\football_monitor\config.json
+2026-12-17 11:40:19,100 | INFO | Script started
+2026-12-17 11:40:19,109 | INFO | League selected: sco.1
+2026-12-17 11:40:35,069 | INFO | Total matches for league sco.1: 10
+2026-12-17 11:40:35,075 | INFO | Number of matches processed: 10
+2026-12-17 11:40:35,075 | INFO | Output file created: C:\Users\Admin\OneDrive - QA Tenancies\Desktop\Python 1\football_monitor\football_report.txt
+2026-12-17 11:40:35,076 | INFO | HTML report created: C:\Users\Admin\OneDrive - QA Tenancies\Desktop\Python 1\football_monitor\football_report.html
+2026-12-17 11:40:35,665 | INFO | Script started
+2026-12-17 11:40:35,669 | INFO | League selected: eng.1
+2026-12-17 11:40:56,039 | INFO | Total matches for league eng.1: 21
+2026-12-17 11:40:56,045 | INFO | Number of matches processed: 21
+2026-12-17 11:40:56,046 | INFO | Output file created: C:\Users\Admin\OneDrive - QA Tenancies\Desktop\Python 1\football_monitor\football_report.txt
+2026-12-17 11:40:56,046 | INFO | HTML report created: C:\Users\Admin\OneDrive - QA Tenancies\Desktop\Python 1\football_monitor\football_report.html
+2026-12-17 11:40:56,648 | INFO | Script started
+2026-12-17 11:40:56,652 | INFO | League selected: sco.1
+2026-12-17 11:41:12,985 | INFO | Total matches for league sco.1: 10
+2026-12-17 11:41:12,993 | INFO | Number of matches processed: 1
+2026-12-17 11:41:12,994 | INFO | Output file created: C:\Users\Admin\OneDrive - QA Tenancies\Desktop\Python 1\football_monitor\football_report.txt
+2026-12-17 11:41:12,994 | INFO | HTML report created: C:\Users\Admin\OneDrive - QA Tenancies\Desktop\Python 1\football_monitor\football_report.html
+2026-12-17 11:41:13,555 | INFO | Script started
+2026-12-17 11:41:13,560 | INFO | League selected: sco.1
+2026-12-17 11:41:26,807 | INFO | Total matches for league sco.1: 10
+2026-12-17 11:41:26,818 | INFO | Number of matches processed: 0
+2026-12-17 11:41:26,818 | INFO | Output file created: C:\Users\Admin\OneDrive - QA Tenancies\Desktop\Python 1\football_monitor\football_report.txt
+2026-12-17 11:41:26,819 | INFO | HTML report created: C:\Users\Admin\OneDrive - QA Tenancies\Desktop\Python 1\football_monitor\football_report.html
+2026-12-17 11:41:27,543 | INFO | Script started
+2026-12-17 11:41:27,544 | ERROR | Missing config file: C:\Users\Admin\OneDrive - QA Tenancies\Desktop\Python 1\football_monitor\config.json
+2026-12-17 11:41:27,571 | ERROR | Football monitor failed: Configuration file not found: C:\Users\Admin\OneDrive - QA Tenancies\Desktop\Python 1\football_monitor\config.json
+2026-12-17 11:46:00,321 | INFO | Script started
+2026-12-17 11:46:00,358 | INFO | League selected: sco.1
+2026-12-17 11:46:17,603 | INFO | Total matches for league sco.1: 10
+2026-12-17 11:46:17,611 | INFO | Number of matches processed: 10
+2026-12-17 11:46:17,612 | INFO | Output file created: C:\Users\Admin\OneDrive - QA Tenancies\Desktop\Python 1\football_monitor\football_report.txt
+2026-12-17 11:46:17,613 | INFO | HTML report created: C:\Users\Admin\OneDrive - QA Tenancies\Desktop\Python 1\football_monitor\football_report.html
+2026-12-17 11:46:18,161 | INFO | Script started
+2026-12-17 11:46:18,165 | INFO | League selected: eng.1
+2026-12-17 11:46:34,449 | INFO | Total matches for league eng.1: 21
+2026-12-17 11:46:34,455 | INFO | Number of matches processed: 21
+2026-12-17 11:46:34,456 | INFO | Output file created: C:\Users\Admin\OneDrive - QA Tenancies\Desktop\Python 1\football_monitor\football_report.txt
+2026-12-17 11:46:34,456 | INFO | HTML report created: C:\Users\Admin\OneDrive - QA Tenancies\Desktop\Python 1\football_monitor\football_report.html
+2026-12-17 11:46:35,065 | INFO | Script started
+2026-12-17 11:46:35,070 | INFO | League selected: sco.1
+2026-12-17 11:46:51,253 | INFO | Total matches for league sco.1: 10
+2026-12-17 11:46:51,258 | INFO | Number of matches processed: 1
+2026-12-17 11:46:51,259 | INFO | Output file created: C:\Users\Admin\OneDrive - QA Tenancies\Desktop\Python 1\football_monitor\football_report.txt
+2026-12-17 11:46:51,260 | INFO | HTML report created: C:\Users\Admin\OneDrive - QA Tenancies\Desktop\Python 1\football_monitor\football_report.html
+2026-12-17 11:46:51,814 | INFO | Script started
+2026-12-17 11:46:51,818 | INFO | League selected: sco.1
+2026-12-17 11:47:11,945 | INFO | Total matches for league sco.1: 10
+2026-12-17 11:47:11,953 | INFO | Number of matches processed: 0
+2026-12-17 11:47:11,954 | INFO | Output file created: C:\Users\Admin\OneDrive - QA Tenancies\Desktop\Python 1\football_monitor\football_report.txt
+2026-12-17 11:47:11,955 | INFO | HTML report created: C:\Users\Admin\OneDrive - QA Tenancies\Desktop\Python 1\football_monitor\football_report.html
+2026-12-17 11:47:12,532 | INFO | Script started
+2026-12-17 11:47:12,532 | ERROR | Missing config file: C:\Users\Admin\OneDrive - QA Tenancies\Desktop\Python 1\football_monitor\config.json
+2026-12-17 11:47:12,533 | ERROR | Football monitor failed: Configuration file not found: C:\Users\Admin\OneDrive - QA Tenancies\Desktop\Python 1\football_monitor\config.json
+2026-12-17 11:47:14,015 | INFO | Script started
+2026-12-17 11:47:14,050 | INFO | League selected: sco.1
+2026-12-17 11:47:30,559 | INFO | Total matches for league sco.1: 10
+2026-12-17 11:47:30,561 | INFO | League selected: eng.1
+2026-12-17 11:47:42,523 | INFO | Total matches for league eng.1: 21
+2026-12-17 11:47:42,524 | INFO | League selected: esp.1
+2026-12-17 11:47:57,572 | INFO | Total matches for league esp.1: 21
+2026-12-17 11:47:57,582 | INFO | Number of matches processed: 52
+2026-12-17 11:47:57,583 | INFO | Output file created: C:\Users\Admin\OneDrive - QA Tenancies\Desktop\Python 1\football_monitor\football_report.txt
+2026-12-17 11:47:57,584 | INFO | HTML report created: C:\Users\Admin\OneDrive - QA Tenancies\Desktop\Python 1\football_monitor\football_report.html

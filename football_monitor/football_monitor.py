@@ -627,6 +627,6 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    try: main()
+    try: raise SystemExit(main())
     finally: send_report()
 

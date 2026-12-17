@@ -28,3 +28,130 @@ API returned data      Fail
 Report created         Pass
 Team filter worked     Pass
 Configuration loaded   Pass
+
+Run: 2026-12-17 11:31:17
+API returned data      Pass
+Report created         Pass
+Team filter worked     Pass
+Configuration loaded   Pass
+
+Run: 2026-12-17 11:37:43
+API returned data      Pass
+Report created         Pass
+Team filter worked     Pass
+Configuration loaded   Pass
+
+Run: 2026-12-17 11:38:03
+API returned data      Pass
+Report created         Pass
+Team filter worked     Pass
+Configuration loaded   Pass
+
+Run: 2026-12-17 11:38:23
+API returned data      Pass
+Report created         Pass
+Team filter worked     Pass
+Configuration loaded   Pass
+
+Run: 2026-12-17 11:38:40
+API returned data      Fail
+Report created         Pass
+Team filter worked     Pass
+Configuration loaded   Pass
+
+Run: 2026-12-17 11:38:41
+API returned data      Fail
+Report created         Pass
+Team filter worked     Pass
+Configuration loaded   Fail
+
+Full test run: 2026-12-17 11:37:26 - 4/5 passed
+Scottish league          Pass  10 matches
+English league           Pass  21 matches
+Valid team (Celtic)      Pass  1 Celtic matches
+Invalid team (Zzzz FC)   Pass  0 matches, exit 0
+Missing config file      Fail  exit code 0
+
+Run: 2026-12-17 11:40:35
+API returned data      Pass
+Report created         Pass
+Team filter worked     Pass
+Configuration loaded   Pass
+
+Run: 2026-12-17 11:40:56
+API returned data      Pass
+Report created         Pass
+Team filter worked     Pass
+Configuration loaded   Pass
+
+Run: 2026-12-17 11:41:12
+API returned data      Pass
+Report created         Pass
+Team filter worked     Pass
+Configuration loaded   Pass
+
+Run: 2026-12-17 11:41:26
+API returned data      Fail
+Report created         Pass
+Team filter worked     Pass
+Configuration loaded   Pass
+
+Run: 2026-12-17 11:41:27
+API returned data      Fail
+Report created         Pass
+Team filter worked     Pass
+Configuration loaded   Fail
+
+Full test run: 2026-12-17 11:40:17 - 5/5 passed
+Scottish league          Pass  10 matches
+English league           Pass  21 matches
+Valid team (Celtic)      Pass  1 Celtic matches
+Invalid team (Zzzz FC)   Pass  0 matches, exit 0
+Missing config file      Pass  exit code 1
+
+Run: 2026-12-17 11:46:17
+API returned data      Pass
+Report created         Pass
+Team filter worked     Pass
+Configuration loaded   Pass
+
+Run: 2026-12-17 11:46:34
+API returned data      Pass
+Report created         Pass
+Team filter worked     Pass
+Configuration loaded   Pass
+
+Run: 2026-12-17 11:46:51
+API returned data      Pass
+Report created         Pass
+Team filter worked     Pass
+Configuration loaded   Pass
+
+Run: 2026-12-17 11:47:11
+API returned data      Fail
+Report created         Pass
+Team filter worked     Pass
+Configuration loaded   Pass
+
+Run: 2026-12-17 11:47:12
+API returned data      Fail
+Report created         Pass
+Team filter worked     Pass
+Configuration loaded   Fail
+
+Run: 2026-12-17 11:47:57
+API returned data      Pass
+Report created         Pass
+Team filter worked     Pass
+Configuration loaded   Pass
+
+Full test run: 2026-12-17 11:45:59 - 9/9 passed
+Scottish league          Pass  10 matches
+English league           Pass  21 matches
+Valid team (Celtic)      Pass  1 Celtic matches
+Invalid team (Zzzz FC)   Pass  0 matches, exit 0
+Missing config file      Pass  exit code 1
+API returned data        Pass
+Report created           Pass
+Team filter worked       Pass
+Configuration loaded     Pass
