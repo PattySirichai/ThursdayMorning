@@ -1,0 +1,8 @@
+{
+    "team_filter":  "",
+    "output_file":  "football_report.txt",
+    "big_win_margin":  3,
+    "status_filter":  "all",
+    "date":  "20261213",
+    "league":  "sco.1"
+}

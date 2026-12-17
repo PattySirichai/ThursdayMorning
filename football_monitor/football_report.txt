@@ -1,0 +1,5 @@
+Football match report
+League: sco.1
+Team filter: Celtic
+Status filter: completed
+Matches found: 0
