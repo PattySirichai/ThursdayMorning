@@ -1,0 +1,18 @@
+
+Run: 2026-12-17 11:08:44
+API returned data      Pass
+Report created         Fail
+Team filter worked     Pass
+Configuration loaded   Fail
+
+Run: 2026-12-17 11:10:15
+API returned data      Pass
+Report created         Fail
+Team filter worked     Pass
+Configuration loaded   Pass
+
+Run: 2026-12-17 11:17:34
+API returned data      Pass
+Report created         Pass
+Team filter worked     Pass
+Configuration loaded   Pass

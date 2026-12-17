@@ -70,3 +70,13 @@
 2026-12-17 10:36:11,233 | INFO | Number of matches processed: 52
 2026-12-17 10:36:11,234 | INFO | Output file created: C:\Users\Admin\OneDrive - QA Tenancies\Desktop\Python 1\football_monitor\football_report.txt
 2026-12-17 10:36:11,234 | INFO | HTML report created: C:\Users\Admin\OneDrive - QA Tenancies\Desktop\Python 1\football_monitor\football_report.html
+2026-12-17 11:16:42,372 | INFO | Script started
+2026-12-17 11:16:42,378 | INFO | League selected: sco.1
+2026-12-17 11:16:58,209 | INFO | Total matches for league sco.1: 10
+2026-12-17 11:16:58,210 | INFO | League selected: eng.1
+2026-12-17 11:17:13,604 | INFO | Total matches for league eng.1: 21
+2026-12-17 11:17:13,605 | INFO | League selected: esp.1
+2026-12-17 11:17:34,218 | INFO | Total matches for league esp.1: 21
+2026-12-17 11:17:34,228 | INFO | Number of matches processed: 52
+2026-12-17 11:17:34,228 | INFO | Output file created: C:\Users\Admin\OneDrive - QA Tenancies\Desktop\Python 1\football_monitor\football_report.txt
+2026-12-17 11:17:34,229 | INFO | HTML report created: C:\Users\Admin\OneDrive - QA Tenancies\Desktop\Python 1\football_monitor\football_report.html
