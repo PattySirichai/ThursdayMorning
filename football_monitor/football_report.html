@@ -3,40 +3,154 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Football Match Report - sco.1</title>
+  <title>Interactive Football Results</title>
   <style>
-    body { font-family: Arial, sans-serif; margin: 2rem auto; max-width: 1000px; padding: 0 1rem; color: #202b36; }
-    h1 { color: #173b2a; }
-    .filters, .summary { border: 1px solid #d5dfd8; border-radius: 8px; padding: 1rem; margin: 1rem 0; }
-    .summary { display: flex; flex-wrap: wrap; gap: 1.5rem; background: #f2f7f3; }
+    body { max-width: 1100px; margin: 2rem auto; padding: 0 1rem; color: #202b36; font-family: Arial, sans-serif; }
+    h1, h2 { color: #173b2a; }
+    .controls, .summary { display: flex; flex-wrap: wrap; align-items: end; gap: 1rem; padding: 1rem; margin: 1rem 0; border: 1px solid #d5dfd8; border-radius: 8px; }
+    .controls { background: #f8faf8; }
+    label { display: flex; flex-direction: column; gap: 0.35rem; }
+    select, input, button { padding: 0.55rem; font: inherit; }
+    .check-label { flex-direction: row; align-items: center; }
+    .status-controls { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+    button { cursor: pointer; border: 1px solid #87978b; border-radius: 5px; background: white; }
+    button.active { background: #235d38; color: white; }
+    .summary { background: #f2f7f3; }
     .summary strong { display: block; font-size: 1.5rem; color: #173b2a; }
-    table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
-    th, td { border: 1px solid #d5dfd8; padding: 0.75rem; text-align: left; }
-    th { background: #edf2ee; }
-    .big-win-row { background: #e1f4e5; }
-    .badge { display: inline-block; margin-left: 0.5rem; border-radius: 4px; background: #237a3b; color: white; padding: 0.2rem 0.45rem; font-size: 0.75rem; font-weight: bold; }
-    .empty { text-align: center; color: #5b6570; }
+    .date-group { margin: 1.5rem 0; }
+    .match-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 0.8rem; }
+    .match-card { padding: 1rem; border: 1px solid #d5dfd8; border-radius: 8px; background: white; }
+    .match-card.big-win { border-color: #54a66a; background: #e1f4e5; }
+    .league-name, .match-status { color: #53615a; font-size: 0.9rem; }
+    .score-line { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 0.6rem; margin: 0.7rem 0; font-weight: bold; }
+    .score-line span:last-child { text-align: right; }
+    .score { white-space: nowrap; font-size: 1.2rem; }
+    .badge { display: inline-block; margin-top: 0.3rem; border-radius: 4px; background: #237a3b; color: white; padding: 0.25rem 0.5rem; font-size: 0.75rem; font-weight: bold; }
+    #empty-results { padding: 1.5rem; text-align: center; color: #5b6570; }
   </style>
 </head>
 <body>
-  <h1>Football Match Report</h1>
-  <section class="filters">
-    <p><strong>League:</strong> sco.1</p>
-    <p><strong>Date:</strong> 20261213</p>
-    <p><strong>Team filter:</strong> None</p>
-    <p><strong>Status filter:</strong> all</p>
-    <p><strong>Big-win margin:</strong> 3 goals</p>
+  <h1>Interactive Football Results</h1>
+  <p>Leagues: sco.1, eng.1, esp.1 | Date range: 20261203-20261217</p>
+  <section class="controls" aria-label="Match filters">
+    <label for="team-search">Search teams<input id="team-search" type="search" placeholder="Enter a team name"></label>
+    <label for="league-filter">League<select id="league-filter"><option value="">All leagues</option>
+      <option value="sco.1">sco.1</option>
+      <option value="eng.1">eng.1</option>
+      <option value="esp.1">esp.1</option>
+    </select></label>
+    <label for="date-filter">Date<select id="date-filter"><option value="">All dates</option></select></label>
+    <div><span>Status</span><div class="status-controls" role="group" aria-label="Status filter">
+      <button type="button" class="status-button active" data-status="all" aria-pressed="true">All</button>
+      <button type="button" class="status-button" data-status="Live" aria-pressed="false">Live</button>
+      <button type="button" class="status-button" data-status="Final" aria-pressed="false">Final</button>
+      <button type="button" class="status-button" data-status="Scheduled" aria-pressed="false">Scheduled</button>
+    </div></div>
+    <label class="check-label"><input id="big-wins-only" type="checkbox"> Big wins only</label>
+    <button type="button" id="reset-filters">Reset</button>
   </section>
-  <section class="summary" aria-label="Match summary">
-    <div><strong>1</strong>Total matches</div>
-    <div><strong>1</strong>Finished</div>
-    <div><strong>1</strong>Big wins</div>
+  <section class="summary" aria-label="Filtered match summary">
+    <div><strong id="summary-total">0</strong>Total matches</div>
+    <div><strong id="summary-finished">0</strong>Finished</div>
+    <div><strong id="summary-big-wins">0</strong>Big wins</div>
   </section>
-  <table>
-    <thead><tr><th>Home</th><th>Score</th><th>Away</th><th>Status</th></tr></thead>
-    <tbody>
-      <tr class="big-win-row"><td>Heart of Midlothian <span class="badge">BIG WIN</span></td><td>3 - 0</td><td>Motherwell</td><td>Final</td></tr>
-    </tbody>
-  </table>
+  <main id="results" aria-live="polite"></main>
+  <script id="match-data" type="application/json">[{"league": "sco.1", "date": "2026-12-05", "home_team": "Aberdeen", "home_score": 1, "away_team": "Dundee United", "away_score": 2, "status": "Final", "big_win": false}, {"league": "sco.1", "date": "2026-12-05", "home_team": "Celtic", "home_score": 5, "away_team": "St Johnstone", "away_score": 1, "status": "Final", "big_win": true}, {"league": "sco.1", "date": "2026-12-05", "home_team": "Dundee", "home_score": 1, "away_team": "Falkirk", "away_score": 0, "status": "Final", "big_win": false}, {"league": "sco.1", "date": "2026-12-05", "home_team": "Motherwell", "home_score": 0, "away_team": "Kilmarnock", "away_score": 1, "status": "Final", "big_win": false}, {"league": "sco.1", "date": "2026-12-05", "home_team": "St Mirren", "home_score": 0, "away_team": "Heart of Midlothian", "away_score": 5, "status": "Final", "big_win": true}, {"league": "sco.1", "date": "2026-12-07", "home_team": "Hibernian", "home_score": 1, "away_team": "Rangers", "away_score": 2, "status": "Final", "big_win": false}, {"league": "sco.1", "date": "2026-12-12", "home_team": "Dundee United", "home_score": 0, "away_team": "St Mirren", "away_score": 2, "status": "Final", "big_win": false}, {"league": "sco.1", "date": "2026-12-12", "home_team": "Falkirk", "home_score": 0, "away_team": "Aberdeen", "away_score": 0, "status": "Final", "big_win": false}, {"league": "sco.1", "date": "2026-12-12", "home_team": "Kilmarnock", "home_score": 3, "away_team": "Dundee", "away_score": 1, "status": "Final", "big_win": false}, {"league": "sco.1", "date": "2026-12-13", "home_team": "Heart of Midlothian", "home_score": 3, "away_team": "Motherwell", "away_score": 0, "status": "Final", "big_win": true}, {"league": "eng.1", "date": "2026-12-03", "home_team": "Tottenham Hotspur", "home_score": 1, "away_team": "Fulham", "away_score": 1, "status": "Final", "big_win": false}, {"league": "eng.1", "date": "2026-12-05", "home_team": "Chelsea", "home_score": 3, "away_team": "Liverpool", "away_score": 0, "status": "Final", "big_win": true}, {"league": "eng.1", "date": "2026-12-05", "home_team": "AFC Bournemouth", "home_score": 0, "away_team": "Hull City", "away_score": 2, "status": "Final", "big_win": false}, {"league": "eng.1", "date": "2026-12-05", "home_team": "Aston Villa", "home_score": 3, "away_team": "Crystal Palace", "away_score": 3, "status": "Final", "big_win": false}, {"league": "eng.1", "date": "2026-12-05", "home_team": "Leeds United", "home_score": 2, "away_team": "Ipswich Town", "away_score": 1, "status": "Final", "big_win": false}, {"league": "eng.1", "date": "2026-12-05", "home_team": "Manchester United", "home_score": 3, "away_team": "Coventry City", "away_score": 1, "status": "Final", "big_win": false}, {"league": "eng.1", "date": "2026-12-05", "home_team": "Nottingham Forest", "home_score": 0, "away_team": "Brighton \u0026 Hove Albion", "away_score": 0, "status": "Final", "big_win": false}, {"league": "eng.1", "date": "2026-12-05", "home_team": "Brentford", "home_score": 1, "away_team": "Manchester City", "away_score": 1, "status": "Final", "big_win": false}, {"league": "eng.1", "date": "2026-12-06", "home_team": "Everton", "home_score": 2, "away_team": "Fulham", "away_score": 2, "status": "Final", "big_win": false}, {"league": "eng.1", "date": "2026-12-06", "home_team": "Newcastle United", "home_score": 0, "away_team": "Sunderland", "away_score": 1, "status": "Final", "big_win": false}, {"league": "eng.1", "date": "2026-12-06", "home_team": "Tottenham Hotspur", "home_score": 1, "away_team": "Arsenal", "away_score": 1, "status": "Final", "big_win": false}, {"league": "eng.1", "date": "2026-12-12", "home_team": "Fulham", "home_score": 0, "away_team": "Brentford", "away_score": 2, "status": "Final", "big_win": false}, {"league": "eng.1", "date": "2026-12-12", "home_team": "Ipswich Town", "home_score": 0, "away_team": "Newcastle United", "away_score": 3, "status": "Final", "big_win": true}, {"league": "eng.1", "date": "2026-12-12", "home_team": "Liverpool", "home_score": 0, "away_team": "Leeds United", "away_score": 0, "status": "Final", "big_win": false}, {"league": "eng.1", "date": "2026-12-12", "home_team": "Manchester City", "home_score": 3, "away_team": "Chelsea", "away_score": 3, "status": "Final", "big_win": false}, {"league": "eng.1", "date": "2026-12-13", "home_team": "Arsenal", "home_score": 4, "away_team": "AFC Bournemouth", "away_score": 1, "status": "Final", "big_win": true}, {"league": "eng.1", "date": "2026-12-13", "home_team": "Brighton \u0026 Hove Albion", "home_score": 2, "away_team": "Everton", "away_score": 1, "status": "Final", "big_win": false}, {"league": "eng.1", "date": "2026-12-13", "home_team": "Sunderland", "home_score": 2, "away_team": "Nottingham Forest", "away_score": 2, "status": "Final", "big_win": false}, {"league": "eng.1", "date": "2026-12-13", "home_team": "Coventry City", "home_score": 0, "away_team": "Aston Villa", "away_score": 6, "status": "Final", "big_win": true}, {"league": "eng.1", "date": "2026-12-13", "home_team": "Crystal Palace", "home_score": 2, "away_team": "Manchester United", "away_score": 1, "status": "Final", "big_win": false}, {"league": "eng.1", "date": "2026-12-14", "home_team": "Hull City", "home_score": 2, "away_team": "Tottenham Hotspur", "away_score": 0, "status": "Final", "big_win": false}, {"league": "esp.1", "date": "2026-12-04", "home_team": "Alav\u00e9s", "home_score": 2, "away_team": "Espanyol", "away_score": 2, "status": "Final", "big_win": false}, {"league": "esp.1", "date": "2026-12-05", "home_team": "Racing Santander", "home_score": 1, "away_team": "Deportivo", "away_score": 2, "status": "Final", "big_win": false}, {"league": "esp.1", "date": "2026-12-05", "home_team": "Rayo Vallecano", "home_score": 2, "away_team": "Levante", "away_score": 1, "status": "Final", "big_win": false}, {"league": "esp.1", "date": "2026-12-05", "home_team": "Villarreal", "home_score": 3, "away_team": "Real Sociedad", "away_score": 1, "status": "Final", "big_win": false}, {"league": "esp.1", "date": "2026-12-05", "home_team": "Barcelona", "home_score": 4, "away_team": "Celta Vigo", "away_score": 1, "status": "Final", "big_win": true}, {"league": "esp.1", "date": "2026-12-06", "home_team": "Osasuna", "home_score": 2, "away_team": "Elche", "away_score": 0, "status": "Final", "big_win": false}, {"league": "esp.1", "date": "2026-12-06", "home_team": "Athletic Club", "home_score": 1, "away_team": "Real Madrid", "away_score": 1, "status": "Final", "big_win": false}, {"league": "esp.1", "date": "2026-12-06", "home_team": "Getafe", "home_score": 0, "away_team": "Valencia", "away_score": 3, "status": "Final", "big_win": true}, {"league": "esp.1", "date": "2026-12-06", "home_team": "Atl\u00e9tico Madrid", "home_score": 5, "away_team": "Real Betis", "away_score": 6, "status": "Final", "big_win": false}, {"league": "esp.1", "date": "2026-12-07", "home_team": "Sevilla", "home_score": 6, "away_team": "M\u00e1laga", "away_score": 1, "status": "Final", "big_win": true}, {"league": "esp.1", "date": "2026-12-09", "home_team": "Rayo Vallecano", "home_score": 0, "away_team": "Athletic Club", "away_score": 5, "status": "Final", "big_win": true}, {"league": "esp.1", "date": "2026-12-11", "home_team": "Elche", "home_score": 0, "away_team": "Sevilla", "away_score": 0, "status": "Final", "big_win": false}, {"league": "esp.1", "date": "2026-12-12", "home_team": "Levante", "home_score": 3, "away_team": "Alav\u00e9s", "away_score": 3, "status": "Final", "big_win": false}, {"league": "esp.1", "date": "2026-12-12", "home_team": "Villarreal", "home_score": 2, "away_team": "Rayo Vallecano", "away_score": 0, "status": "Final", "big_win": false}, {"league": "esp.1", "date": "2026-12-12", "home_team": "M\u00e1laga", "home_score": 0, "away_team": "Barcelona", "away_score": 6, "status": "Final", "big_win": true}, {"league": "esp.1", "date": "2026-12-12", "home_team": "Real Betis", "home_score": 1, "away_team": "Racing Santander", "away_score": 1, "status": "Final", "big_win": false}, {"league": "esp.1", "date": "2026-12-13", "home_team": "Atl\u00e9tico Madrid", "home_score": 2, "away_team": "Valencia", "away_score": 2, "status": "Final", "big_win": false}, {"league": "esp.1", "date": "2026-12-13", "home_team": "Deportivo", "home_score": 1, "away_team": "Athletic Club", "away_score": 1, "status": "Final", "big_win": false}, {"league": "esp.1", "date": "2026-12-13", "home_team": "Real Sociedad", "home_score": 2, "away_team": "Getafe", "away_score": 0, "status": "Final", "big_win": false}, {"league": "esp.1", "date": "2026-12-13", "home_team": "Real Madrid", "home_score": 5, "away_team": "Osasuna", "away_score": 0, "status": "Final", "big_win": true}, {"league": "esp.1", "date": "2026-12-14", "home_team": "Espanyol", "home_score": 1, "away_team": "Celta Vigo", "away_score": 1, "status": "Final", "big_win": false}]</script>
+  <script>
+    const allMatches = JSON.parse(document.getElementById('match-data').textContent);
+    const teamSearch = document.getElementById('team-search');
+    const leagueFilter = document.getElementById('league-filter');
+    const dateFilter = document.getElementById('date-filter');
+    const bigWinsOnly = document.getElementById('big-wins-only');
+    const results = document.getElementById('results');
+    let selectedStatus = 'all';
+    const availableDates = [...new Set(allMatches.map(match => match.date))].sort().reverse();
+    availableDates.forEach(matchDate => {
+      const option = document.createElement('option');
+      option.value = matchDate;
+      option.textContent = matchDate;
+      dateFilter.appendChild(option);
+    });
+    function addTextElement(parent, tagName, className, text) {
+      const element = document.createElement(tagName);
+      if (className) element.className = className;
+      element.textContent = text;
+      parent.appendChild(element);
+      return element;
+    }
+    function renderMatches() {
+      const query = teamSearch.value.trim().toLowerCase();
+      const visibleMatches = allMatches.filter(match => {
+        const teamNames = `${match.home_team} ${match.away_team}`.toLowerCase();
+        return (!query || teamNames.includes(query))
+          && (!leagueFilter.value || match.league === leagueFilter.value)
+          && (!dateFilter.value || match.date === dateFilter.value)
+          && (selectedStatus === 'all' || match.status === selectedStatus)
+          && (!bigWinsOnly.checked || match.big_win);
+      });
+      document.getElementById('summary-total').textContent = visibleMatches.length;
+      document.getElementById('summary-finished').textContent = visibleMatches.filter(match => match.status === 'Final').length;
+      document.getElementById('summary-big-wins').textContent = visibleMatches.filter(match => match.big_win).length;
+      results.replaceChildren();
+      if (!visibleMatches.length) {
+        addTextElement(results, 'p', '', 'No matches match these filters.').id = 'empty-results';
+        return;
+      }
+      const groups = new Map();
+      visibleMatches.forEach(match => {
+        if (!groups.has(match.date)) groups.set(match.date, []);
+        groups.get(match.date).push(match);
+      });
+      [...groups.entries()].sort(([first], [second]) => second.localeCompare(first)).forEach(([matchDate, dateMatches]) => {
+        const group = document.createElement('section');
+        group.className = 'date-group';
+        addTextElement(group, 'h2', '', matchDate);
+        const cards = document.createElement('div');
+        cards.className = 'match-list';
+        dateMatches.forEach(match => {
+          const card = document.createElement('article');
+          card.className = match.big_win ? 'match-card big-win' : 'match-card';
+          addTextElement(card, 'div', 'league-name', match.league);
+          const scoreLine = document.createElement('div');
+          scoreLine.className = 'score-line';
+          addTextElement(scoreLine, 'span', '', match.home_team);
+          const homeScore = match.home_score === null ? 'N/A' : match.home_score;
+          const awayScore = match.away_score === null ? 'N/A' : match.away_score;
+          addTextElement(scoreLine, 'span', 'score', `${homeScore} - ${awayScore}`);
+          addTextElement(scoreLine, 'span', '', match.away_team);
+          card.appendChild(scoreLine);
+          addTextElement(card, 'div', 'match-status', match.status);
+          if (match.big_win) addTextElement(card, 'span', 'badge', 'BIG WIN');
+          cards.appendChild(card);
+        });
+        group.appendChild(cards);
+        results.appendChild(group);
+      });
+    }
+    [teamSearch, leagueFilter, dateFilter, bigWinsOnly].forEach(control => control.addEventListener('input', renderMatches));
+    document.querySelectorAll('.status-button').forEach(button => button.addEventListener('click', () => {
+      selectedStatus = button.dataset.status;
+      document.querySelectorAll('.status-button').forEach(item => {
+        const isSelected = item === button;
+        item.classList.toggle('active', isSelected);
+        item.setAttribute('aria-pressed', String(isSelected));
+      });
+      renderMatches();
+    }));
+    document.getElementById('reset-filters').addEventListener('click', () => {
+      teamSearch.value = '';
+      leagueFilter.value = '';
+      dateFilter.value = '';
+      bigWinsOnly.checked = false;
+      selectedStatus = 'all';
+      document.querySelectorAll('.status-button').forEach(button => {
+        const isAll = button.dataset.status === 'all';
+        button.classList.toggle('active', isAll);
+        button.setAttribute('aria-pressed', String(isAll));
+      });
+      renderMatches();
+    });
+    renderMatches();
+  </script>
 </body>
 </html>

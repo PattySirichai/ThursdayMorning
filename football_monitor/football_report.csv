@@ -1,2 +1,53 @@
-﻿home_team,home_score,away_team,away_score,status,big_win
-Heart of Midlothian,3,Motherwell,0,Final,True
+﻿league,date,home_team,home_score,away_team,away_score,status,big_win
+sco.1,2026-12-05,Aberdeen,1,Dundee United,2,Final,False
+sco.1,2026-12-05,Celtic,5,St Johnstone,1,Final,True
+sco.1,2026-12-05,Dundee,1,Falkirk,0,Final,False
+sco.1,2026-12-05,Motherwell,0,Kilmarnock,1,Final,False
+sco.1,2026-12-05,St Mirren,0,Heart of Midlothian,5,Final,True
+sco.1,2026-12-07,Hibernian,1,Rangers,2,Final,False
+sco.1,2026-12-12,Dundee United,0,St Mirren,2,Final,False
+sco.1,2026-12-12,Falkirk,0,Aberdeen,0,Final,False
+sco.1,2026-12-12,Kilmarnock,3,Dundee,1,Final,False
+sco.1,2026-12-13,Heart of Midlothian,3,Motherwell,0,Final,True
+eng.1,2026-12-03,Tottenham Hotspur,1,Fulham,1,Final,False
+eng.1,2026-12-05,Chelsea,3,Liverpool,0,Final,True
+eng.1,2026-12-05,AFC Bournemouth,0,Hull City,2,Final,False
+eng.1,2026-12-05,Aston Villa,3,Crystal Palace,3,Final,False
+eng.1,2026-12-05,Leeds United,2,Ipswich Town,1,Final,False
+eng.1,2026-12-05,Manchester United,3,Coventry City,1,Final,False
+eng.1,2026-12-05,Nottingham Forest,0,Brighton & Hove Albion,0,Final,False
+eng.1,2026-12-05,Brentford,1,Manchester City,1,Final,False
+eng.1,2026-12-06,Everton,2,Fulham,2,Final,False
+eng.1,2026-12-06,Newcastle United,0,Sunderland,1,Final,False
+eng.1,2026-12-06,Tottenham Hotspur,1,Arsenal,1,Final,False
+eng.1,2026-12-12,Fulham,0,Brentford,2,Final,False
+eng.1,2026-12-12,Ipswich Town,0,Newcastle United,3,Final,True
+eng.1,2026-12-12,Liverpool,0,Leeds United,0,Final,False
+eng.1,2026-12-12,Manchester City,3,Chelsea,3,Final,False
+eng.1,2026-12-13,Arsenal,4,AFC Bournemouth,1,Final,True
+eng.1,2026-12-13,Brighton & Hove Albion,2,Everton,1,Final,False
+eng.1,2026-12-13,Sunderland,2,Nottingham Forest,2,Final,False
+eng.1,2026-12-13,Coventry City,0,Aston Villa,6,Final,True
+eng.1,2026-12-13,Crystal Palace,2,Manchester United,1,Final,False
+eng.1,2026-12-14,Hull City,2,Tottenham Hotspur,0,Final,False
+esp.1,2026-12-04,Alavés,2,Espanyol,2,Final,False
+esp.1,2026-12-05,Racing Santander,1,Deportivo,2,Final,False
+esp.1,2026-12-05,Rayo Vallecano,2,Levante,1,Final,False
+esp.1,2026-12-05,Villarreal,3,Real Sociedad,1,Final,False
+esp.1,2026-12-05,Barcelona,4,Celta Vigo,1,Final,True
+esp.1,2026-12-06,Osasuna,2,Elche,0,Final,False
+esp.1,2026-12-06,Athletic Club,1,Real Madrid,1,Final,False
+esp.1,2026-12-06,Getafe,0,Valencia,3,Final,True
+esp.1,2026-12-06,Atlético Madrid,5,Real Betis,6,Final,False
+esp.1,2026-12-07,Sevilla,6,Málaga,1,Final,True
+esp.1,2026-12-09,Rayo Vallecano,0,Athletic Club,5,Final,True
+esp.1,2026-12-11,Elche,0,Sevilla,0,Final,False
+esp.1,2026-12-12,Levante,3,Alavés,3,Final,False
+esp.1,2026-12-12,Villarreal,2,Rayo Vallecano,0,Final,False
+esp.1,2026-12-12,Málaga,0,Barcelona,6,Final,True
+esp.1,2026-12-12,Real Betis,1,Racing Santander,1,Final,False
+esp.1,2026-12-13,Atlético Madrid,2,Valencia,2,Final,False
+esp.1,2026-12-13,Deportivo,1,Athletic Club,1,Final,False
+esp.1,2026-12-13,Real Sociedad,2,Getafe,0,Final,False
+esp.1,2026-12-13,Real Madrid,5,Osasuna,0,Final,True
+esp.1,2026-12-14,Espanyol,1,Celta Vigo,1,Final,False

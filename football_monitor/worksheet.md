@@ -15,8 +15,8 @@ does not define roles, accounts, or permissions.
 
 ## Inputs
 
-- `football_monitor/config.json` supplies the league, team/status filters,
-  output path, big-win threshold, and optional date.
+- `football_monitor/config.json` supplies the list of leagues, date-window
+  length, team/status filters, output path, and big-win threshold.
 - The ESPN API supplies event data. The script reads the first competition's
   home and away competitors, display names, scores, and event state.
 - The script does not prompt for input interactively.
@@ -27,12 +27,15 @@ does not define roles, accounts, or permissions.
   `*** BIG WIN ***` marker, and the report file paths. Errors are printed to
   standard error.
 - **Text report:** The configured output path, containing a header with the
-  league, team filter, status filter, and match count, followed by match lines.
+  leagues, date range, team/status filters, and match count, followed by
+  league/date labels and match lines.
 - **CSV report:** A sibling file with the same base name and `.csv` extension.
-  Columns are `home_team`, `home_score`, `away_team`, `away_score`, `status`,
-  and `big_win`.
-- **HTML report:** `football_monitor/football_report.html`, showing the league,
-  date and filters, summary counts, and a match table with highlighted big wins.
+  Columns are `league`, `date`, `home_team`, `home_score`, `away_team`,
+  `away_score`, `status`, and `big_win`.
+- **HTML report:** `football_monitor/football_report.html`, embedding all
+  successfully fetched matches as JSON. Browser controls filter by team,
+  league, date, status, and big-win flag; matches are grouped by date and
+  summary counts update as filters change.
 - **Log:** `football_monitor/automation.log`, with timestamped INFO and ERROR
   messages.
 
@@ -71,25 +74,26 @@ only when its status is `Final`, both scores can be converted to integers, and
 the absolute score difference is greater than or equal to the configured
 margin. The code compares the difference regardless of which team won.
 
-### Date
+### Date range
 
-`date` may be an empty string or a real calendar date written as eight digits
-in `YYYYMMDD` format. A non-empty date is sent to ESPN as the `dates` query
-parameter and is recorded in the log. An empty date does not add a query
-parameter.
+`days_back` must be a non-negative integer. The script calculates a local
+calendar range from today minus that many days through today, inclusive, then
+requests each date separately as `dates=YYYYMMDD`. A failed date is logged as
+a warning and skipped while the rest of the window is processed.
 
 ## API used
 
-The script sends an HTTP GET request to ESPN's soccer scoreboard endpoint:
+For every code in `leagues`, the script sends an HTTP GET request to ESPN's
+soccer scoreboard endpoint:
 
 ```text
 https://site.api.espn.com/apis/site/v2/sports/soccer/{league}/scoreboard
 ```
 
-When a date is configured, it adds `?dates={date}`. The request uses the
-`requests` package with a 10-second timeout. The response is expected to be a
-JSON object containing an `events` list. No API key or authentication is
-configured in the code.
+Each daily request includes `?dates={date}` and uses the `requests` package
+with a 10-second timeout. The response is expected to be a JSON object
+containing an `events` list. No API key or authentication is configured in the
+code.
 
 ## Configuration settings
 
@@ -97,40 +101,43 @@ The current `config.json` contains these values:
 
 | Key | Current value | Code behavior |
 | --- | --- | --- |
-| `league` | `"sco.1"` | Required non-empty string containing letters, digits, `.`, `_`, or `-`; inserted into the ESPN endpoint. |
+| `leagues` | `["sco.1", "eng.1", "esp.1"]` | Required non-empty list of non-empty codes containing letters, digits, `.`, `_`, or `-`; requested separately. |
+| `days_back` | `14` | Non-negative integer; each date from this many days before today through today is requested separately. |
 | `team_filter` | `""` | Optional case-insensitive partial match against either team name. |
 | `output_file` | `"football_report.txt"` | Required non-empty path for the text report. |
 | `status_filter` | `"all"` | Selects all statuses or one of `completed`, `scheduled`, or `live`. Defaults to `all` if omitted. |
 | `big_win_margin` | `3` | Required to be a non-negative integer if specified; defaults to `3` if omitted. |
-| `date` | `"20261213"` | Empty or a valid `YYYYMMDD` date; defaults to empty if omitted. |
 
 ## Risks
 
 - The script depends on ESPN availability and on the response continuing to
-  contain the expected scoreboard fields. Request, HTTP, JSON, and invalid
-  response failures stop the run; there is no retry logic.
-- The league check validates its character format only. It does not confirm
-  that ESPN recognizes the league code.
+  contain the expected scoreboard fields. A failed date is logged as a warning
+  and skipped. If every date for one league fails, the script moves to the next
+  league; if all dates across all leagues fail, the run exits with an error.
+  Requests are not retried.
+- League validation checks character format only. It does not confirm that
+  ESPN recognizes the code.
 - Unexpected or missing event fields may produce `Unknown` status or `N/A`
   team/score values. Only the first competition in an event is read.
 - A configured output filename is reused on later runs, so a report can be
   overwritten.
-- A date is format- and calendar-validated, but the code does not interpret it
-  in a local timezone or verify that ESPN has events for that date.
+- The date window uses the machine's local current date. ESPN may return no
+  events for some leagues or dates.
 
 ## Logging and testing support
 
 Logging provides a record of the run and helps locate failures. INFO messages
-record script start, selected league, selected date when present, number of
-matches processed, and created text and HTML report paths. ERROR messages
-record missing or unreadable configuration, invalid league/date, ESPN request
-and response problems, and overall workflow failures. The log is written to
+record script start, each selected league, total matches fetched per league,
+number of filtered matches processed, and created text and HTML report paths.
+WARNING messages identify individual skipped dates; ERROR messages record
+configuration and overall workflow failures. The log is written to
 `football_monitor/automation.log`.
 
 The test module mocks ESPN requests for its request/report test, so that test
 does not require a live API. Other tests exercise team/status filtering,
-big-win marking, date query construction, invalid-date handling, and HTML
-report content and escaping. Run the tests from the project folder with:
+big-win marking, date-range calculation, failed-day skipping, partial league
+failure, and interactive HTML content and safe JSON embedding. Run the tests from the
+project folder with:
 
 ```powershell
 python -m pytest -v .\football_monitor\test_football_monitor.py

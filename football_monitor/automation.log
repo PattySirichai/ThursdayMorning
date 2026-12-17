@@ -49,3 +49,24 @@
 2026-12-17 10:21:19,644 | INFO | Number of matches processed: 1
 2026-12-17 10:21:19,644 | INFO | Output file created: C:\Users\Admin\OneDrive - QA Tenancies\Desktop\Python 1\football_monitor\football_report.txt
 2026-12-17 10:21:19,645 | INFO | HTML report created: C:\Users\Admin\OneDrive - QA Tenancies\Desktop\Python 1\football_monitor\football_report.html
+2026-12-17 10:31:30,514 | INFO | Script started
+2026-12-17 10:31:30,517 | INFO | League selected: sco.1
+2026-12-17 10:31:35,390 | ERROR | ESPN request failed for league sco.1: 400 Client Error: Bad Request for url: https://site.api.espn.com/apis/site/v2/sports/soccer/sco.1/scoreboard?dates=20261203-20261217
+2026-12-17 10:31:35,391 | ERROR | Continuing after league sco.1 failed: 400 Client Error: Bad Request for url: https://site.api.espn.com/apis/site/v2/sports/soccer/sco.1/scoreboard?dates=20261203-20261217
+2026-12-17 10:31:35,396 | INFO | League selected: eng.1
+2026-12-17 10:31:36,467 | ERROR | ESPN request failed for league eng.1: 400 Client Error: Bad Request for url: https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=20261203-20261217
+2026-12-17 10:31:36,468 | ERROR | Continuing after league eng.1 failed: 400 Client Error: Bad Request for url: https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=20261203-20261217
+2026-12-17 10:31:36,471 | INFO | League selected: esp.1
+2026-12-17 10:31:37,448 | ERROR | ESPN request failed for league esp.1: 400 Client Error: Bad Request for url: https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates=20261203-20261217
+2026-12-17 10:31:37,449 | ERROR | Continuing after league esp.1 failed: 400 Client Error: Bad Request for url: https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard?dates=20261203-20261217
+2026-12-17 10:31:37,452 | ERROR | Football monitor failed: Could not retrieve data for any configured league.
+2026-12-17 10:35:24,383 | INFO | Script started
+2026-12-17 10:35:24,387 | INFO | League selected: sco.1
+2026-12-17 10:35:42,183 | INFO | Total matches for league sco.1: 10
+2026-12-17 10:35:42,184 | INFO | League selected: eng.1
+2026-12-17 10:35:56,338 | INFO | Total matches for league eng.1: 21
+2026-12-17 10:35:56,339 | INFO | League selected: esp.1
+2026-12-17 10:36:11,221 | INFO | Total matches for league esp.1: 21
+2026-12-17 10:36:11,233 | INFO | Number of matches processed: 52
+2026-12-17 10:36:11,234 | INFO | Output file created: C:\Users\Admin\OneDrive - QA Tenancies\Desktop\Python 1\football_monitor\football_report.txt
+2026-12-17 10:36:11,234 | INFO | HTML report created: C:\Users\Admin\OneDrive - QA Tenancies\Desktop\Python 1\football_monitor\football_report.html
