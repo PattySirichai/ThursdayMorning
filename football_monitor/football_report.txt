@@ -1,5 +1,9 @@
 Football match report
 League: sco.1
-Team filter: Celtic
-Status filter: completed
-Matches found: 0
+Team filter: None
+Status filter: all
+Matches found: 1
+
+Heart of Midlothian 3 - 0 Motherwell
+Status: Final
+*** BIG WIN ***

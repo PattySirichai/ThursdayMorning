@@ -43,3 +43,9 @@
 2026-12-17 10:14:16,131 | INFO | Date selected: 20261213
 2026-12-17 10:14:19,978 | INFO | Number of matches processed: 1
 2026-12-17 10:14:19,979 | INFO | Output file created: C:\Users\Admin\OneDrive - QA Tenancies\Desktop\Python 1\football_monitor\football_report.txt
+2026-12-17 10:21:14,812 | INFO | Script started
+2026-12-17 10:21:14,816 | INFO | League selected: sco.1
+2026-12-17 10:21:14,816 | INFO | Date selected: 20261213
+2026-12-17 10:21:19,644 | INFO | Number of matches processed: 1
+2026-12-17 10:21:19,644 | INFO | Output file created: C:\Users\Admin\OneDrive - QA Tenancies\Desktop\Python 1\football_monitor\football_report.txt
+2026-12-17 10:21:19,645 | INFO | HTML report created: C:\Users\Admin\OneDrive - QA Tenancies\Desktop\Python 1\football_monitor\football_report.html

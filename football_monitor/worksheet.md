@@ -5,7 +5,7 @@
 Finding a selected league's matches and manually checking teams, scores, match
 status, and large winning margins takes time. This script retrieves ESPN
 scoreboard events, filters them using local configuration, highlights qualifying
-finished wins, and produces text and CSV reports.
+finished wins, and produces text, CSV, and HTML reports.
 
 ## Users
 
@@ -31,12 +31,15 @@ does not define roles, accounts, or permissions.
 - **CSV report:** A sibling file with the same base name and `.csv` extension.
   Columns are `home_team`, `home_score`, `away_team`, `away_score`, `status`,
   and `big_win`.
+- **HTML report:** `football_monitor/football_report.html`, showing the league,
+  date and filters, summary counts, and a match table with highlighted big wins.
 - **Log:** `football_monitor/automation.log`, with timestamped INFO and ERROR
   messages.
 
-Relative report paths are resolved from the directory containing `config.json`.
-An absolute `output_file` path is used as provided. Existing report files with
-the same names are overwritten.
+Relative text/CSV paths are resolved from the directory containing
+`config.json`; the HTML report is always written there. An absolute
+`output_file` path is used as provided. Existing report files with the same
+names are overwritten.
 
 ## Business rules
 
@@ -119,15 +122,15 @@ The current `config.json` contains these values:
 
 Logging provides a record of the run and helps locate failures. INFO messages
 record script start, selected league, selected date when present, number of
-matches processed, and the created text report path. ERROR messages record
-missing or unreadable configuration, invalid league/date, ESPN request and
-response problems, and overall workflow failures. The log is written to
+matches processed, and created text and HTML report paths. ERROR messages
+record missing or unreadable configuration, invalid league/date, ESPN request
+and response problems, and overall workflow failures. The log is written to
 `football_monitor/automation.log`.
 
 The test module mocks ESPN requests for its request/report test, so that test
 does not require a live API. Other tests exercise team/status filtering,
-big-win marking, date query construction, and invalid-date handling. Run the
-tests from the project folder with:
+big-win marking, date query construction, invalid-date handling, and HTML
+report content and escaping. Run the tests from the project folder with:
 
 ```powershell
 python -m pytest -v .\football_monitor\test_football_monitor.py

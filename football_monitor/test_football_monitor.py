@@ -68,7 +68,7 @@ def test_filters_team_and_final_status_and_flags_big_win() -> None:
 
 
 def test_main_writes_text_and_csv_reports(tmp_path: Path, monkeypatch) -> None:
-    """Successful run writes summary and CSV under the config directory."""
+    """Successful run writes text, CSV, and HTML reports under the config folder."""
     config_path = tmp_path / "config.json"
     config_path.write_text(
         json.dumps(
@@ -78,6 +78,7 @@ def test_main_writes_text_and_csv_reports(tmp_path: Path, monkeypatch) -> None:
                 "output_file": "football_report.txt",
                 "status_filter": "all",
                 "big_win_margin": 3,
+                "date": "20261213",
             }
         ),
         encoding="utf-8",
@@ -95,12 +96,12 @@ def test_main_writes_text_and_csv_reports(tmp_path: Path, monkeypatch) -> None:
                             {
                                 "homeAway": "home",
                                 "team": {"displayName": "Celtic"},
-                                "score": "2",
+                                "score": "4",
                             },
                             {
                                 "homeAway": "away",
-                                "team": {"displayName": "Rangers"},
-                                "score": "1",
+                                "team": {"displayName": "Rangers & <United>"},
+                                "score": "0",
                             },
                         ]
                     }
@@ -115,11 +116,23 @@ def test_main_writes_text_and_csv_reports(tmp_path: Path, monkeypatch) -> None:
 
     report_path = tmp_path / "football_report.txt"
     csv_path = tmp_path / "football_report.csv"
-    assert "Matches found: 1" in report_path.read_text(encoding="utf-8")
-    assert "Celtic 2 - 1 Rangers" in report_path.read_text(encoding="utf-8")
+    text_report = report_path.read_text(encoding="utf-8")
+    assert "Matches found: 1" in text_report
+    assert "Celtic 4 - 0 Rangers & <United>" in text_report
     with csv_path.open(encoding="utf-8-sig", newline="") as report_file:
         rows = list(csv.DictReader(report_file))
     assert rows[0]["status"] == "Final"
+    assert rows[0]["big_win"] == "True"
+
+    html_report = (tmp_path / "football_report.html").read_text(encoding="utf-8")
+    assert "<title>Football Match Report - sco.1</title>" in html_report
+    assert "<p><strong>Date:</strong> 20261213</p>" in html_report
+    assert "<strong>1</strong>Total matches" in html_report
+    assert "<strong>1</strong>Finished" in html_report
+    assert "<strong>1</strong>Big wins" in html_report
+    assert '<tr class="big-win-row">' in html_report
+    assert '<span class="badge">BIG WIN</span>' in html_report
+    assert "Rangers &amp; &lt;United&gt;" in html_report
 
 
 def test_fetch_events_adds_selected_date_to_url() -> None:

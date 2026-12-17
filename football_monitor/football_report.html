@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Football Match Report - sco.1</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 2rem auto; max-width: 1000px; padding: 0 1rem; color: #202b36; }
+    h1 { color: #173b2a; }
+    .filters, .summary { border: 1px solid #d5dfd8; border-radius: 8px; padding: 1rem; margin: 1rem 0; }
+    .summary { display: flex; flex-wrap: wrap; gap: 1.5rem; background: #f2f7f3; }
+    .summary strong { display: block; font-size: 1.5rem; color: #173b2a; }
+    table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+    th, td { border: 1px solid #d5dfd8; padding: 0.75rem; text-align: left; }
+    th { background: #edf2ee; }
+    .big-win-row { background: #e1f4e5; }
+    .badge { display: inline-block; margin-left: 0.5rem; border-radius: 4px; background: #237a3b; color: white; padding: 0.2rem 0.45rem; font-size: 0.75rem; font-weight: bold; }
+    .empty { text-align: center; color: #5b6570; }
+  </style>
+</head>
+<body>
+  <h1>Football Match Report</h1>
+  <section class="filters">
+    <p><strong>League:</strong> sco.1</p>
+    <p><strong>Date:</strong> 20261213</p>
+    <p><strong>Team filter:</strong> None</p>
+    <p><strong>Status filter:</strong> all</p>
+    <p><strong>Big-win margin:</strong> 3 goals</p>
+  </section>
+  <section class="summary" aria-label="Match summary">
+    <div><strong>1</strong>Total matches</div>
+    <div><strong>1</strong>Finished</div>
+    <div><strong>1</strong>Big wins</div>
+  </section>
+  <table>
+    <thead><tr><th>Home</th><th>Score</th><th>Away</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr class="big-win-row"><td>Heart of Midlothian <span class="badge">BIG WIN</span></td><td>3 - 0</td><td>Motherwell</td><td>Final</td></tr>
+    </tbody>
+  </table>
+</body>
+</html>

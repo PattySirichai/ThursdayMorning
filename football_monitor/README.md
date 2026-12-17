@@ -25,7 +25,7 @@ from the configuration file.
 
 | Key | Example value | Meaning |
 | --- | --- | --- |
-| `league` | `"xxx"` | ESPN soccer league code used in the scoreboard URL. It must contain only letters, numbers, periods, underscores, or hyphens. |
+| `league` | `"sco.1"` | ESPN soccer league code used in the scoreboard URL. It must contain only letters, numbers, periods, underscores, or hyphens. |
 | `team_filter` | `""` | Optional case-insensitive partial team-name filter. An empty string includes all teams. |
 | `output_file` | `"football_report.txt"` | Text report path. Relative paths are resolved from the folder containing `config.json`. |
 | `status_filter` | `"all"` | Match status filter: `all`, `completed`, `scheduled`, or `live` (case-insensitive). |
@@ -56,18 +56,22 @@ team display names, their scores, and the ESPN event state.
 - **CSV report:** A sibling file with the same base name and `.csv` extension.
   It contains `home_team`, `home_score`, `away_team`, `away_score`, `status`,
   and `big_win` columns.
+- **HTML report:** `football_monitor\football_report.html`, with league, date,
+  active filters, match totals, and a table. Big-win rows are highlighted.
 - **Log:** `football_monitor/automation.log`, containing timestamped progress
   and error messages.
 
 The text and CSV paths are created as needed. A configured absolute
-`output_file` path is used as-is.
+`output_file` path is used as-is. The HTML report is always written beside
+`config.json`.
 
 ## Logging
 
 Logs use the format `timestamp | level | message`.
 
 - **INFO** records normal progress: script start, selected league, selected
-  date when present, number of matches processed, and created text report path.
+  date when present, number of matches processed, created text report path,
+  and HTML report path.
 - **ERROR** records detected problems such as missing/unreadable config,
   invalid league or date, ESPN request/HTTP/JSON failures, invalid scoreboard
   data, and overall workflow failures.
